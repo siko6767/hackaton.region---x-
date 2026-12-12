@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d1421">
+  <title>REGION X — Your Future Starts Here</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="#" class="logo">
+    <span class="logo-icon">X</span>
+    <span>REGION <b>X</b><small>LOCAL POTENTIAL NETWORK</small></span>
+  </a>
+
+  <nav>
+    <a href="#discover" data-i18n="nav1">Возможности</a>
+    <a href="#map" data-i18n="nav2">Карта</a>
+    <a href="#quests" data-i18n="nav3">Задания</a>
+    <a href="#passport" data-i18n="nav4">Мой паспорт</a>
+  </nav>
+
+  <button id="language">ҚАЗ</button>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">✦ YOUR REGION HAS POTENTIAL</span>
+    <h1>Твой регион.<br><span>Твои возможности.</span></h1>
+    <p data-i18n="heroText">
+      Открывай скрытые возможности своего региона,
+      находи наставников, пробуй профессии и создавай своё будущее.
+    </p>
+    <div class="hero-buttons">
+      <a href="#discover" class="btn">Исследовать возможности ↗</a>
+      <a href="#how" class="secondary">Как это работает ↓</a>
+    </div>
+    <div class="stats">
+      <div><b>01</b><small>Твой регион</small></div>
+      <div><b>∞</b><small>Возможности</small></div>
+      <div><b>100%</b><small>Твой выбор</small></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="orbit orbit1"></div>
+    <div class="orbit orbit2"></div>
+    <div class="orbit orbit3"></div>
+    <div class="core">RX<small>YOUR FUTURE</small></div>
+    <div class="floating f1">✦<small>SKILLS</small></div>
+    <div class="floating f2">⌂<small>LOCAL</small></div>
+    <div class="floating f3">↗<small>GROW</small></div>
+    <div class="floating f4">◎<small>PEOPLE</small></div>
+  </div>
+</section>
+
+<section class="panel" id="profile">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">01 / PERSONAL PROFILE</span>
+      <h2>Начни с себя</h2>
+    </div>
+    <p>Расскажи о своих интересах, чтобы алгоритм нашёл подходящие возможности.</p>
+  </div>
+
+  <div class="profile-grid">
+    <label>Твой регион
+      <select id="region">
+        <option>Семей</option>
+        <option>Караганда</option>
+        <option>Талдыкорган</option>
+        <option>Кокшетау</option>
+        <option>Туркестан</option>
+        <option>Усть-Каменогорск</option>
+        <option>Павлодар</option>
+        <option>Костанай</option>
+        <option>Другой регион</option>
+      </select>
+    </label>
+
+    <label>Возраст
+      <select id="age">
+        <option value="14-17">14–17</option>
+        <option value="18-22">18–22</option>
+        <option value="23+">23+</option>
+      </select>
+    </label>
+
+    <label>Свободное время
+      <select id="time">
+        <option value="weekend">Выходные</option>
+        <option value="weekday">Будни</option>
+        <option value="any">Любое время</option>
+      </select>
+    </label>
+  </div>
+
+  <p class="label-text">Выбери интересующие направления:</p>
+  <div class="chips">
+    <button class="chip active" data-interest="IT">IT & AI</button>
+    <button class="chip" data-interest="business">Бизнес</button>
+    <button class="chip" data-interest="engineering">Инженерия</button>
+    <button class="chip" data-interest="design">Дизайн</button>
+    <button class="chip" data-interest="science">Наука</button>
+    <button class="chip" data-interest="media">Медиа</button>
+  </div>
+
+  <button class="btn" id="matchBtn">Найти мои возможности ↗</button>
+</section>
+
+<section class="section" id="discover">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">02 / HIDDEN POTENTIAL RADAR</span>
+      <h2>Возможности рядом</h2>
+    </div>
+    <span class="demo">DEMO DATA</span>
+  </div>
+
+  <div class="insight">
+    <div class="insight-icon">⌁</div>
+    <div>
+      <b>В твоём регионе больше возможностей, чем кажется.</b>
+      <p>Мы соединяем твои навыки с местными компаниями, проектами и специалистами.</p>
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <b>Подобрано для тебя</b>
+    <div class="filters">
+      <button class="filter active" data-filter="all">Все</button>
+      <button class="filter" data-filter="IT">IT</button>
+      <button class="filter" data-filter="business">Бизнес</button>
+      <button class="filter" data-filter="engineering">Инженерия</button>
+      <button class="filter" data-filter="design">Дизайн</button>
+    </div>
+  </div>
+
+  <div class="cards" id="opportunityGrid"></div>
+  <p class="note">Демонстрационные предложения. Для пилотного запуска добавьте проверенные возможности местных организаций.</p>
+</section>
+
+<section class="section map-section" id="map">
+  <div>
+    <span class="eyebrow">03 / TALENT MAP</span>
+    <h2>Карта потенциала</h2>
+    <p class="muted">
+      Найди образовательные центры, местные компании,
+      профессиональные сообщества и наставников.
+    </p>
+    <div class="legend">
+      <span>🔵 Образование</span>
+      <span>🟢 Компании</span>
+      <span>🟠 Наставники</span>
+    </div>
+  </div>
+
+  <div class="map">
+    <div class="map-grid"></div>
+    <div class="map-center">
+      REGION<br><b id="mapRegion">SEMEY</b>
+    </div>
+    <div class="pin pin1">⌂</div>
+    <div class="pin pin2">↗</div>
+    <div class="pin pin3">◎</div>
+    <small class="map-caption">Схематичная карта, не реальные координаты</small>
+  </div>
+</section>
+
+<section class="section" id="quests">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">04 / LOCAL QUESTS</span>
+      <h2>Попробуй профессию на практике</h2>
+    </div>
+    <p>Выполняй небольшие задания и развивай реальные навыки.</p>
+  </div>
+
+  <div class="cards quest-cards">
+    <article class="card">
+      <span class="quest-icon">⌘</span>
+      <small>01 / DIGITAL</small>
+      <h3>Создай цифровой продукт</h3>
+      <p>Придумай цифровое решение для проблемы местного бизнеса.</p>
+      <button class="outline quest-add" data-quest="digital">Добавить в паспорт +</button>
+    </article>
+
+    <article class="card">
+      <span class="quest-icon">⌂</span>
+      <small>02 / BUSINESS</small>
+      <h3>Найди точку роста</h3>
+      <p>Проанализируй, как улучшить услугу или продукт в своём городе.</p>
+      <button class="outline quest-add" data-quest="business">Добавить в паспорт +</button>
+    </article>
+
+    <article class="card">
+      <span class="quest-icon">⚙</span>
+      <small>03 / ENGINEERING</small>
+      <h3>Реши инженерный вызов</h3>
+      <p>Предложи решение для одной проблемы местной инфраструктуры.</p>
+      <button class="outline quest-add" data-quest="engineering">Добавить в паспорт +</button>
+    </article>
+  </div>
+  <p class="note">Учебные задания для демонстрации, не реальные заказы компаний.</p>
+</section>
+
+<section class="section simulator">
+  <div>
+    <span class="eyebrow">05 / FUTURE CITY SIMULATOR</span>
+    <h2>А что, если я останусь?</h2>
+    <p class="muted">
+      Построй персональный карьерный маршрут
+      и узнай, какие шаги можно сделать в своём регионе.
+    </p>
+
+    <label class="career-label">Выбери направление
+      <select id="career">
+        <option value="IT">IT & AI</option>
+        <option value="business">Бизнес</option>
+        <option value="engineering">Инженерия</option>
+        <option value="design">Дизайн</option>
+      </select>
+    </label>
+
+    <button class="btn" id="simulateBtn">Построить мой маршрут ↗</button>
+  </div>
+
+  <div class="route-card" id="routeCard">
+    <span class="eyebrow">YOUR FUTURE ROUTE</span>
+    <div class="route-step"><b>01</b> Изучи основы выбранной сферы</div>
+    <div class="route-step"><b>02</b> Выполни практическое задание</div>
+    <div class="route-step"><b>03</b> Найди местного наставника</div>
+    <div class="route-step"><b>04</b> Подай заявку на профессиональную пробу</div>
+    <small>Это рекомендательный маршрут, а не гарантия трудоустройства.</small>
+  </div>
+</section>
+
+<section class="section" id="passport">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">06 / SKILL PASSPORT</span>
+      <h2>Мой паспорт навыков</h2>
+    </div>
+    <span class="demo"><b id="skillCount">0</b> навыков</span>
+  </div>
+
+  <div class="passport">
+    <div class="passport-avatar">RX</div>
+    <div>
+      <h3>Мой профиль REGION X</h3>
+      <p class="muted">
+        Добавляй задания, которые ты попробовал.
+        Подтверждение навыков возможно после проверки наставником.
+      </p>
+      <div class="skill-list" id="skillList">
+        <span class="empty">Пока нет добавленных заданий.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section connect">
+  <div>
+    <span class="eyebrow">07 / REVERSE OPPORTUNITY</span>
+    <h2>Компании тоже ищут тебя</h2>
+    <p class="muted">
+      Местные организации смогут публиковать задачи,
+      находить подходящих участников и приглашать их
+      на ознакомительные встречи.
+    </p>
+  </div>
+  <div class="connect-steps">
+    <div><b>01</b> Организация публикует возможность</div>
+    <div><b>02</b> Алгоритм находит совпадения</div>
+    <div><b>03</b> Пользователь отправляет запрос</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a href="#" class="logo">
+    <span class="logo-icon">X</span>
+    <span>REGION <b>X</b><small>LOCAL POTENTIAL NETWORK</small></span>
+  </a>
+  <p>Make opportunities visible. Make the first step real.</p>
+  <small>© 2026 REGION X</small>
+</footer>
+
+<dialog id="requestDialog">
+  <form id="requestForm">
+    <button type="button" class="close" id="closeDialog">×</button>
+    <span class="eyebrow">DIRECT CONNECT</span>
+    <h2>Запросить участие</h2>
+    <p id="requestOpportunity"></p>
+
+    <label>Контакт организации или ответственного взрослого
+      <input id="contact" maxlength="80" placeholder="Email организации (необязательно)">
+    </label>
+
+    <label>Сообщение
+      <textarea id="message" maxlength="300" rows="3"></textarea>
+    </label>
+
+    <button class="btn" type="submit">Создать запрос</button>
+    <small>Не указывай домашний адрес или личный номер. Для несовершеннолетних общение организуется через ответственного взрослого.</small>
+  </form>
+</dialog>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
