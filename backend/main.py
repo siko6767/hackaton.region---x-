@@ -7,9 +7,8 @@ from typing import List, Literal
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from openai import OpenAI
+from google import genai
 
-# Logging: подробности ошибок будут видны в Render Logs
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("region-x")
 
@@ -23,10 +22,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-API_KEY = os.getenv("OPENAI_API_KEY")
-MODEL = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
+API_KEY = os.getenv("GEMINI_API_KEY")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
 
-client = OpenAI(api_key=API_KEY.strip()) if API_KEY else None
+client = genai.Client(api_key=API_KEY.strip()) if API_KEY else None
 
 
 class RouteRequest(BaseModel):
@@ -47,34 +46,30 @@ class ChatRequest(BaseModel):
 
 def ask_ai(prompt: str) -> str:
     if client is None:
-        logger.error("OPENAI_API_KEY is missing")
+        logger.error("GEMINI_API_KEY is missing")
         raise HTTPException(
             status_code=503,
-            detail="OpenAI API key is not configured."
+            detail="Gemini API key is not configured."
         )
 
     try:
-        response = client.responses.create(
+        response = client.models.generate_content(
             model=MODEL,
-            input=prompt
+            contents=prompt
         )
 
-        answer = response.output_text
+        answer = response.text
 
         if not answer:
-            raise ValueError("OpenAI returned an empty response")
+            raise ValueError("Gemini returned an empty response")
 
         return answer
 
-    except HTTPException:
-        raise
-
     except Exception as error:
         logger.exception(
-            "OpenAI request failed. Error type: %s",
+            "Gemini request failed: %s",
             type(error).__name__
         )
-
         raise HTTPException(
             status_code=502,
             detail=f"AI provider error: {type(error).__name__}"
@@ -83,17 +78,16 @@ def ask_ai(prompt: str) -> str:
 
 @app.get("/")
 def home():
-    return {"message": "REGION X API is running"}
+    return {"message": "REGION X API is running with Gemini"}
 
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    return {"status": "ok", "provider": "Gemini"}
 
 
 @app.post("/api/route")
 def create_route(data: RouteRequest):
-
     prompt = f"""
 Ты — REGION X, образовательный AI Mentor для школьников Казахстана.
 
@@ -107,13 +101,12 @@ def create_route(data: RouteRequest):
 Правила:
 - Отвечай на русском языке.
 - Не обещай трудоустройство или гарантированные возможности.
-- Не выдумывай вакансии, организации, программы, контакты
-  или дедлайны.
+- Не выдумывай вакансии, организации, программы, контакты или дедлайны.
 - Предлагай безопасные и доступные школьнику шаги.
 - Не проси личные данные.
 - Учитывай, что возможности в городе нужно проверять отдельно.
 
-Верни ответ строго в JSON следующей структуры:
+Верни строго JSON без Markdown:
 {{
   "title": "Краткий заголовок",
   "directions": "Подходящие направления",
@@ -129,8 +122,6 @@ def create_route(data: RouteRequest):
     "День 7: ..."
   ]
 }}
-
-Не добавляй Markdown или текст за пределами JSON.
 """
 
     result = ask_ai(prompt)
@@ -145,8 +136,7 @@ def create_route(data: RouteRequest):
         return json.loads(result[start:end])
 
     except Exception:
-        logger.exception("AI returned invalid JSON")
-
+        logger.exception("Gemini returned invalid JSON")
         raise HTTPException(
             status_code=502,
             detail="AI returned an invalid response format."
@@ -155,7 +145,6 @@ def create_route(data: RouteRequest):
 
 @app.post("/api/chat")
 def chat(data: ChatRequest):
-
     conversation = "\n".join(
         f"{message.role}: {message.content[:1200]}"
         for message in data.history[-12:]
