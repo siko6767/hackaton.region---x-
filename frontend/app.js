@@ -1,6 +1,4 @@
-// Вставь сюда адрес опубликованного backend.
-// Пока backend не опубликован, AI-функции не смогут отвечать.
-const API_URL = "https://YOUR-BACKEND-URL.onrender.com";
+const API_URL = "https://hackaton-region-x.onrender.com";
 
 const cities = [
   ["Семей","Абайская область",50.411,80.227],
