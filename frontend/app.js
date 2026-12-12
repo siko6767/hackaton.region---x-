@@ -832,3 +832,434 @@ function init() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+
+/* =====================================
+   REGION X — 7 DAY LOCAL SPRINT
+===================================== */
+
+const localSprintCatalog = {
+
+  IT: [
+    {
+      title: "Найди цифровую проблему",
+      description: "Выбери одну повседневную проблему жителей своего города.",
+      result: "Одна конкретная проблема"
+    },
+    {
+      title: "Изучи проблему",
+      description: "Посмотри, как её решают сейчас. Используй открытые источники.",
+      result: "3 наблюдения"
+    },
+    {
+      title: "Определи пользователя",
+      description: "Опиши, кому может помочь твоё цифровое решение.",
+      result: "Краткий портрет пользователя"
+    },
+    {
+      title: "Создай первый прототип",
+      description: "Нарисуй экраны или собери простую HTML-версию.",
+      result: "Первая версия продукта"
+    },
+    {
+      title: "Проверь свою идею",
+      description: "Попроси двух одноклассников или знакомых оценить прототип.",
+      result: "2 отзыва"
+    },
+    {
+      title: "Улучши проект",
+      description: "Исправь один недостаток на основании полученных отзывов.",
+      result: "Обновлённый прототип"
+    },
+    {
+      title: "Представь результат",
+      description: "Покажи демо учителю, команде или школьному сообществу.",
+      result: "Готовая презентация идеи"
+    }
+  ],
+
+  business: [
+    {
+      title: "Найди локальную потребность",
+      description: "Заметь, чего не хватает людям в твоём городе.",
+      result: "Одна потребность"
+    },
+    {
+      title: "Определи аудиторию",
+      description: "Подумай, кому именно может быть полезна твоя идея.",
+      result: "Описание аудитории"
+    },
+    {
+      title: "Изучи альтернативы",
+      description: "Найди два похожих решения и сравни их сильные стороны.",
+      result: "Краткое сравнение"
+    },
+    {
+      title: "Придумай сервис",
+      description: "Опиши минимальную версию полезного продукта или услуги.",
+      result: "Концепция сервиса"
+    },
+    {
+      title: "Проверь идею",
+      description: "Обсуди её с одноклассниками или доверенным взрослым.",
+      result: "Обратная связь"
+    },
+    {
+      title: "Сделай улучшение",
+      description: "Измени одну часть идеи после обратной связи.",
+      result: "Улучшенная концепция"
+    },
+    {
+      title: "Подготовь питч",
+      description: "Расскажи о проблеме, решении и пользе своей идеи.",
+      result: "Презентация проекта"
+    }
+  ],
+
+  engineering: [
+    {
+      title: "Выбери инженерную задачу",
+      description: "Найди бытовую или городскую проблему, которую можно улучшить.",
+      result: "Описание задачи"
+    },
+    {
+      title: "Изучи существующие решения",
+      description: "Посмотри примеры устройств, моделей и технологий.",
+      result: "Список идей"
+    },
+    {
+      title: "Нарисуй концепцию",
+      description: "Сделай схему будущего решения на бумаге.",
+      result: "Первый чертёж"
+    },
+    {
+      title: "Создай цифровую модель",
+      description: "Собери простой макет или 3D-концепт.",
+      result: "Модель устройства"
+    },
+    {
+      title: "Проверь понятность",
+      description: "Покажи концепцию однокласснику или преподавателю.",
+      result: "Комментарии"
+    },
+    {
+      title: "Улучши конструкцию",
+      description: "Исправь один недостаток в своей модели.",
+      result: "Новая версия"
+    },
+    {
+      title: "Представь разработку",
+      description: "Подготовь объяснение принципа работы своей идеи.",
+      result: "Инженерный мини-проект"
+    }
+  ],
+
+  design: [
+    {
+      title: "Найди проблему пользователя",
+      description: "Заметь неудобный интерфейс или непонятную информацию.",
+      result: "Проблема дизайна"
+    },
+    {
+      title: "Изучи примеры",
+      description: "Найди три хороших решения и изучи их оформление.",
+      result: "Референсы"
+    },
+    {
+      title: "Создай концепцию",
+      description: "Выбери настроение, цвета и структуру будущего дизайна.",
+      result: "Moodboard"
+    },
+    {
+      title: "Разработай макет",
+      description: "Сделай первую версию интерфейса или постера.",
+      result: "Первый дизайн"
+    },
+    {
+      title: "Получи обратную связь",
+      description: "Покажи работу двум знакомым и спроси, что непонятно.",
+      result: "Комментарии"
+    },
+    {
+      title: "Доработай проект",
+      description: "Улучши читаемость, структуру или удобство.",
+      result: "Обновлённый дизайн"
+    },
+    {
+      title: "Собери мини-портфолио",
+      description: "Покажи исходную идею, процесс и конечный результат.",
+      result: "Одна работа в портфолио"
+    }
+  ],
+
+  science: [
+    {
+      title: "Сформулируй вопрос",
+      description: "Выбери интересную научную проблему, связанную с регионом.",
+      result: "Исследовательский вопрос"
+    },
+    {
+      title: "Найди источники",
+      description: "Изучи доступные научные публикации и открытые данные.",
+      result: "Три источника"
+    },
+    {
+      title: "Сформулируй гипотезу",
+      description: "Предложи объяснение, которое можно проверить.",
+      result: "Гипотеза"
+    },
+    {
+      title: "Собери данные",
+      description: "Используй открытые наборы данных или доступные наблюдения.",
+      result: "Небольшой набор данных"
+    },
+    {
+      title: "Проанализируй результаты",
+      description: "Сравни данные и найди закономерности.",
+      result: "Основные выводы"
+    },
+    {
+      title: "Подготовь визуализацию",
+      description: "Сделай диаграмму или научный постер.",
+      result: "Визуальный результат"
+    },
+    {
+      title: "Представь исследование",
+      description: "Покажи вопрос, метод и выводы преподавателю или команде.",
+      result: "Мини-исследование"
+    }
+  ],
+
+  media: [
+    {
+      title: "Найди местную историю",
+      description: "Выбери интересную инициативу или событие в своём регионе.",
+      result: "Тема материала"
+    },
+    {
+      title: "Проверь информацию",
+      description: "Найди открытые и надёжные источники о выбранной теме.",
+      result: "Подтверждённые факты"
+    },
+    {
+      title: "Составь сценарий",
+      description: "Реши, как рассказать историю коротко и интересно.",
+      result: "План материала"
+    },
+    {
+      title: "Создай первую версию",
+      description: "Подготовь текст, постер или короткий видеосценарий.",
+      result: "Черновик"
+    },
+    {
+      title: "Получи отзыв",
+      description: "Попроси знакомых оценить понятность и подачу.",
+      result: "Обратная связь"
+    },
+    {
+      title: "Отредактируй материал",
+      description: "Улучши структуру, точность и визуальную подачу.",
+      result: "Финальная версия"
+    },
+    {
+      title: "Покажи свою работу",
+      description: "Представь материал школьному сообществу или команде.",
+      result: "Готовая публикация"
+    }
+  ]
+
+};
+
+const localSprintNames = {
+  IT: "IT & DIGITAL",
+  business: "BUSINESS",
+  engineering: "ENGINEERING",
+  design: "DESIGN",
+  science: "SCIENCE",
+  media: "MEDIA"
+};
+
+let localSprintKey = "";
+let localSprintDone = Array(7).fill(false);
+
+function getLocalSprintKey() {
+  const profile = readProfile();
+  const interest = profile.interests[0] || "IT";
+
+  return `regionXSprint:v1:${profile.city}:${interest}`;
+}
+
+function loadLocalSprintProgress() {
+  const newKey = getLocalSprintKey();
+
+  if (newKey === localSprintKey) {
+    return;
+  }
+
+  localSprintKey = newKey;
+
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(localSprintKey) || "null"
+    );
+
+    if (Array.isArray(saved) && saved.length === 7) {
+      localSprintDone = saved.map(Boolean);
+    } else {
+      localSprintDone = Array(7).fill(false);
+    }
+
+  } catch {
+    localSprintDone = Array(7).fill(false);
+  }
+}
+
+function saveLocalSprintProgress() {
+  try {
+    localStorage.setItem(
+      localSprintKey,
+      JSON.stringify(localSprintDone)
+    );
+  } catch {
+    showToast("Не удалось сохранить прогресс в браузере.");
+  }
+}
+
+function renderLocalSprint() {
+  const profile = readProfile();
+  const city = profile.city;
+  const interest = profile.interests[0] || "IT";
+
+  const tasks = localSprintCatalog[interest] ||
+    localSprintCatalog.IT;
+
+  loadLocalSprintProgress();
+
+  $("#sprintCityLabel").textContent = city;
+  $("#sprintInterestLabel").textContent =
+    localSprintNames[interest] || "IT & DIGITAL";
+
+  const completed = localSprintDone.filter(Boolean).length;
+  const percent = Math.round((completed / 7) * 100);
+
+  $("#sprintProgressText").textContent = `${completed} / 7`;
+  $("#sprintPercent").textContent = `${percent}%`;
+  $("#sprintProgressFill").style.width = `${percent}%`;
+
+  $("#sprintProgressTrack").setAttribute(
+    "aria-valuenow",
+    String(completed)
+  );
+
+  $("#sprintTasks").innerHTML = tasks.map((task, index) => `
+    <button
+      type="button"
+      class="sprint-task ${localSprintDone[index] ? "is-done" : ""}"
+      data-sprint-index="${index}"
+      aria-pressed="${localSprintDone[index]}"
+    >
+      <span class="sprint-day">${String(index + 1).padStart(2, "0")}</span>
+
+      <span class="sprint-task-copy">
+        <strong>${escapeHTML(task.title)}</strong>
+        <small>${escapeHTML(task.description)}</small>
+        <small class="sprint-output">
+          RESULT: ${escapeHTML(task.result)}
+        </small>
+      </span>
+
+      <span class="sprint-check">✓</span>
+    </button>
+  `).join("");
+
+  if (completed === 7) {
+    $("#sprintPercent").textContent = "100%";
+  }
+}
+
+function initLocalSprint() {
+  if (!$("#sprintTasks")) {
+    return;
+  }
+
+  renderLocalSprint();
+
+  $("#sprintTasks").addEventListener("click", event => {
+    const button = event.target.closest("[data-sprint-index]");
+
+    if (!button) return;
+
+    const index = Number(button.dataset.sprintIndex);
+
+    if (!Number.isInteger(index) || index < 0 || index >= 7) {
+      return;
+    }
+
+    localSprintDone[index] = !localSprintDone[index];
+
+    saveLocalSprintProgress();
+    renderLocalSprint();
+
+    if (localSprintDone.every(Boolean)) {
+      showToast("Все 7 шагов пройдены! Отличная работа!");
+    } else {
+      showToast(
+        localSprintDone[index]
+          ? "Шаг выполнен. Прогресс сохранён!"
+          : "Шаг возвращён в план."
+      );
+    }
+  });
+
+  $("#sprintReset").addEventListener("click", () => {
+    localSprintDone = Array(7).fill(false);
+
+    saveLocalSprintProgress();
+    renderLocalSprint();
+
+    showToast("Маршрут начат заново.");
+  });
+
+  $("#sprintStart").addEventListener("click", () => {
+    $("#sprintTasks").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+    const firstUnfinished = $(
+      "#sprintTasks [data-sprint-index]:not(.is-done)"
+    );
+
+    if (firstUnfinished) {
+      firstUnfinished.focus({
+        preventScroll: true
+      });
+    }
+  });
+
+  // Персонализация при смене города.
+  $("#regionSelect").addEventListener(
+    "change",
+    renderLocalSprint
+  );
+
+  $("#mapCitySelect").addEventListener(
+    "change",
+    renderLocalSprint
+  );
+
+  // Персонализация после смены интересов.
+  $("#interestChips").addEventListener(
+    "click",
+    renderLocalSprint
+  );
+
+  $("#matchBtn").addEventListener(
+    "click",
+    renderLocalSprint
+  );
+}
+
+document.addEventListener(
+  "DOMContentLoaded",
+  initLocalSprint
+);
