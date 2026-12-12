@@ -1789,3 +1789,61 @@ document.addEventListener(
   "DOMContentLoaded",
   init
 );
+
+const cityMaps = {
+  kokshetau: {
+    name: "Кокшетау",
+    description: "Открой возможности Кокшетау.",
+    bbox: "69.28,53.23,69.49,53.34",
+    marker: "53.2833,69.3833"
+  },
+
+  semey: {
+    name: "Семей",
+    description: "Исследуй новые направления в Семее.",
+    bbox: "80.12,50.35,80.34,50.47",
+    marker: "50.4111,80.2275"
+  },
+
+  taraz: {
+    name: "Тараз",
+    description: "Найди свой следующий шаг в Таразе.",
+    bbox: "71.25,42.83,71.49,42.97",
+    marker: "42.9000,71.3667"
+  },
+
+  pavlodar: {
+    name: "Павлодар",
+    description: "Исследуй возможности своего региона.",
+    bbox: "76.85,52.22,77.08,52.35",
+    marker: "52.2873,76.9674"
+  }
+};
+
+const mapFrame = document.getElementById("cityMapFrame");
+const mapCityName = document.getElementById("mapCityName");
+const mapDescription = document.getElementById("mapCityDescription");
+const openFullMap = document.getElementById("openFullMap");
+
+document.querySelectorAll(".city-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    const city = cityMaps[button.dataset.city];
+
+    if (!city) return;
+
+    document.querySelectorAll(".city-btn").forEach(btn => {
+      btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    mapCityName.textContent = city.name;
+    mapDescription.textContent = city.description;
+
+    mapFrame.src =
+      `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(city.bbox)}&layer=mapnik&marker=${encodeURIComponent(city.marker)}`;
+
+    openFullMap.href =
+      `https://www.openstreetmap.org/?mlat=${city.marker.split(",")[0]}&mlon=${city.marker.split(",")[1]}#map=13/${city.marker.replace(",", "/")}`;
+  });
+});
