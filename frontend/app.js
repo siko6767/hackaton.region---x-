@@ -1,269 +1,216 @@
+/* REGION X — Purple Future
+   Карта работает через OpenStreetMap.
+   Для переключения на 2ГИС нужен собственный API-ключ.
+*/
 
-// ==========================================
-// REGION X — MAIN APPLICATION
-// ==========================================
+const DGIS_API_KEY = "";
 
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => [...document.querySelectorAll(selector)];
-
-
-
-let currentLanguage = "ru";
-
-const languageData = {
-  ru: {
-    nav1: "Возможности",
-    nav2: "Карта",
-    nav3: "Задания",
-    nav4: "Мой паспорт",
-    heroText: "Открывай скрытые возможности своего региона, находи наставников, пробуй профессии и создавай своё будущее."
-  },
-  kk: {
-    nav1: "Мүмкіндіктер",
-    nav2: "Карта",
-    nav3: "Тапсырмалар",
-    nav4: "Менің паспортым",
-    heroText: "Өңіріңдегі жасырын мүмкіндіктерді аш, тәлімгерлерді тап, мамандықтарды байқап көр және болашағыңды құр."
-  }
+const cities = {
+  "Семей": { region: "Абайская область", lat: 50.4111, lng: 80.2275 },
+  "Караганда": { region: "Карагандинская область", lat: 49.8047, lng: 73.1094 },
+  "Талдыкорган": { region: "Жетысуская область", lat: 45.0156, lng: 78.3739 },
+  "Кокшетау": { region: "Акмолинская область", lat: 53.2833, lng: 69.3833 },
+  "Туркестан": { region: "Туркестанская область", lat: 43.3017, lng: 68.2697 },
+  "Усть-Каменогорск": { region: "Восточно-Казахстанская область", lat: 49.9483, lng: 82.6278 },
+  "Павлодар": { region: "Павлодарская область", lat: 52.2873, lng: 76.9674 },
+  "Костанай": { region: "Костанайская область", lat: 53.2144, lng: 63.6246 },
+  "Актобе": { region: "Актюбинская область", lat: 50.2839, lng: 57.1670 },
+  "Атырау": { region: "Атырауская область", lat: 47.0945, lng: 51.9238 },
+  "Уральск": { region: "Западно-Казахстанская область", lat: 51.2278, lng: 51.3865 },
+  "Кызылорда": { region: "Кызылординская область", lat: 44.8488, lng: 65.4823 },
+  "Тараз": { region: "Жамбылская область", lat: 42.9000, lng: 71.3667 },
+  "Петропавловск": { region: "Северо-Казахстанская область", lat: 54.8728, lng: 69.1430 }
 };
-
-function changeLanguage() {
-  currentLanguage = currentLanguage === "ru" ? "kk" : "ru";
-
-  document.documentElement.lang = currentLanguage;
-
-  $$("[data-i18n]").forEach(element => {
-    const key = element.dataset.i18n;
-    if (languageData[currentLanguage][key]) {
-      element.textContent = languageData[currentLanguage][key];
-    }
-  });
-
-  $("#language").textContent =
-    currentLanguage === "ru" ? "ҚАЗ" : "РУС";
-
-  renderOpportunities();
-  renderPassport();
-}
-
-$("#language").addEventListener("click", changeLanguage);
-
-
-
 
 const opportunities = [
   {
     id: 1,
+    title: "Digital-проект для города",
     category: "IT",
-    title: "Разработка цифрового продукта",
-    titleKk: "Цифрлық өнім әзірлеу",
-    description: "Создай идею цифрового продукта и обсуди её с IT-специалистом.",
-    descriptionKk: "Цифрлық өнім идеясын жасап, IT маманымен талқыла.",
-    organization: "IT Community · DEMO",
-    age: ["14-17", "18-22"],
-    time: "weekend",
-    type: "Практика"
+    type: "LOCAL QUEST",
+    description: "Предложи идею цифрового решения для одной повседневной проблемы своего города.",
+    time: "2–3 часа",
+    age: "14+",
+    region: "all",
+    interest: "IT",
+    xp: 30
   },
   {
     id: 2,
+    title: "Основы предпринимательства",
     category: "business",
-    title: "Анализ местного бизнеса",
-    titleKk: "Жергілікті бизнесті талдау",
-    description: "Найди проблему местного бизнеса и предложи собственное решение.",
-    descriptionKk: "Жергілікті бизнестің мәселесін тауып, өз шешіміңді ұсын.",
-    organization: "Business Center · DEMO",
-    age: ["14-17", "18-22", "23+"],
-    time: "any",
-    type: "Проект"
+    type: "LEARNING",
+    description: "Проверь идею небольшого сервиса: аудитория, потребность и первая версия решения.",
+    time: "1–2 часа",
+    age: "14+",
+    region: "all",
+    interest: "business",
+    xp: 25
   },
   {
     id: 3,
+    title: "Инженерный мини-челлендж",
     category: "engineering",
-    title: "Инженерная профессиональная проба",
-    titleKk: "Инженерлік тәжірибе",
-    description: "Познакомься с инженерными профессиями и выполни небольшую задачу.",
-    descriptionKk: "Инженерлік мамандықтармен танысып, шағын тапсырма орында.",
-    organization: "Engineering Hub · DEMO",
-    age: ["14-17", "18-22"],
-    time: "weekend",
-    type: "Наставник"
+    type: "PRACTICE",
+    description: "Сконструируй концепт простого устройства, которое решает локальную задачу.",
+    time: "3–4 часа",
+    age: "14+",
+    region: "all",
+    interest: "engineering",
+    xp: 35
   },
   {
     id: 4,
+    title: "Визуальная история региона",
     category: "design",
-    title: "Дизайн общественного пространства",
-    titleKk: "Қоғамдық кеңістік дизайны",
-    description: "Предложи идею улучшения общественного пространства своего города.",
-    descriptionKk: "Қалаңдағы қоғамдық кеңістікті жақсарту идеясын ұсын.",
-    organization: "Design Community · DEMO",
-    age: ["14-17", "18-22", "23+"],
-    time: "any",
-    type: "Проект"
+    type: "CREATIVE TASK",
+    description: "Создай постер или короткую визуальную историю о сильных сторонах своего города.",
+    time: "1–2 часа",
+    age: "14+",
+    region: "all",
+    interest: "design",
+    xp: 20
   },
   {
     id: 5,
-    category: "IT",
-    title: "Исследование искусственного интеллекта",
-    titleKk: "Жасанды интеллектті зерттеу",
-    description: "Используй AI-инструменты для решения реальной повседневной проблемы.",
-    descriptionKk: "Күнделікті мәселені шешу үшін AI құралдарын қолдан.",
-    organization: "AI Education Club · DEMO",
-    age: ["14-17", "18-22"],
-    time: "weekday",
-    type: "Практика"
+    title: "Научное наблюдение рядом",
+    category: "science",
+    type: "RESEARCH",
+    description: "Выбери локальную тему, собери открытые данные и сформулируй проверяемый вопрос.",
+    time: "2–3 часа",
+    age: "14+",
+    region: "all",
+    interest: "science",
+    xp: 25
   },
   {
     id: 6,
-    category: "business",
-    title: "Встреча с предпринимателем",
-    titleKk: "Кәсіпкермен кездесу",
-    description: "Узнай, как развивается бизнес в твоём регионе.",
-    descriptionKk: "Өңіріңде бизнестің қалай дамып жатқанын біл.",
-    organization: "Local Business · DEMO",
-    age: ["14-17", "18-22", "23+"],
-    time: "weekend",
-    type: "Наставник"
+    title: "Медиа-репортаж: мой город",
+    category: "media",
+    type: "MEDIA TASK",
+    description: "Подготовь короткий материал о местной инициативе или интересном месте.",
+    time: "1–2 часа",
+    age: "14+",
+    region: "all",
+    interest: "media",
+    xp: 20
   },
   {
     id: 7,
-    category: "science",
-    title: "Исследовательский проект",
-    titleKk: "Зерттеу жобасы",
-    description: "Исследуй локальную проблему и предложи научное решение.",
-    descriptionKk: "Жергілікті мәселені зерттеп, ғылыми шешім ұсын.",
-    organization: "Science Club · DEMO",
-    age: ["14-17", "18-22"],
-    time: "weekday",
-    type: "Исследование"
+    title: "Прототип полезного сервиса",
+    category: "IT",
+    type: "BUILD SOMETHING",
+    description: "Сделай кликабельный прототип сервиса, который может быть полезен жителям.",
+    time: "3–5 часов",
+    age: "16+",
+    region: "all",
+    interest: "IT",
+    xp: 40
   },
   {
     id: 8,
-    category: "media",
-    title: "Медиаистория своего региона",
-    titleKk: "Өз өңіріңнің медиа тарихы",
-    description: "Создай историю о людях и интересных возможностях своего региона.",
-    descriptionKk: "Өңіріңдегі адамдар мен қызықты мүмкіндіктер туралы оқиға жаса.",
-    organization: "Media Lab · DEMO",
-    age: ["14-17", "18-22", "23+"],
-    time: "any",
-    type: "Практика"
+    title: "Идея для локального бизнеса",
+    category: "business",
+    type: "IDEA LAB",
+    description: "Найди незакрытую потребность и подготовь короткое предложение решения.",
+    time: "2 часа",
+    age: "16+",
+    region: "all",
+    interest: "business",
+    xp: 30
   }
 ];
 
-let selectedInterests = new Set(["IT"]);
+const careerRoutes = {
+  IT: [
+    "Выбери цифровую проблему в своём городе",
+    "Изучи основы HTML, Python или анализа данных",
+    "Собери маленький прототип и покажи его пользователям",
+    "Найди школьный проект, олимпиаду или ментора"
+  ],
+  business: [
+    "Поговори с людьми о локальной потребности",
+    "Изучи основы бизнес-модели и аудитории",
+    "Проведи небольшой безопасный тест идеи",
+    "Попроси обратную связь у предпринимателя или наставника"
+  ],
+  engineering: [
+    "Определи задачу, которую можно улучшить",
+    "Изучи основы электроники, CAD или физики",
+    "Сделай макет или цифровую модель",
+    "Проверь идею с преподавателем или инженерным кружком"
+  ],
+  design: [
+    "Выбери локальную историю или пользовательскую проблему",
+    "Изучи композицию, типографику и UX",
+    "Собери портфолио из 2–3 учебных работ",
+    "Покажи проекты сообществу и получи обратную связь"
+  ],
+  science: [
+    "Сформулируй вопрос о своём регионе",
+    "Найди открытые данные и научные источники",
+    "Проведи небольшое исследование с учителем",
+    "Подготовь постер или презентацию результатов"
+  ]
+};
+
+const defaultSkills = [
+  "Критическое мышление",
+  "Командная работа",
+  "Коммуникация"
+];
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+let activeInterests = new Set(["IT"]);
 let activeFilter = "all";
-let selectedOpportunity = null;
+let mapInstance = null;
+let mapMarker = null;
+let mapProvider = "leaflet";
+let toastTimer = null;
 
-function calculateMatch(opportunity) {
+function showToast(message) {
+  const toast = $("#toast");
+  toast.textContent = message;
+  toast.classList.add("show");
 
-  const selectedAge = $("#age").value;
-  const selectedTime = $("#time").value;
+  window.clearTimeout(toastTimer);
 
-  let score = 0;
+  toastTimer = window.setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2600);
+}
 
-  // Interest match: 45 points
-  if (selectedInterests.has(opportunity.category)) {
-    score += 45;
+function readProfile() {
+  return {
+    city: $("#regionSelect").value,
+    age: Number($("#ageSelect").value),
+    time: Number($("#timeSelect").value),
+    interests: [...activeInterests]
+  };
+}
+
+function matchScore(item, profile) {
+  let score = 40;
+
+  if (profile.interests.includes(item.interest)) {
+    score += 35;
   }
 
-  // Age compatibility: 25 points
-  if (opportunity.age.includes(selectedAge)) {
-    score += 25;
-  }
-
-  // Time compatibility: 20 points
-  if (
-    selectedTime === "any" ||
-    opportunity.time === "any" ||
-    opportunity.time === selectedTime
-  ) {
-    score += 20;
-  }
-
-  // Region profile completed: 10 points
-  if ($("#region").value) {
+  if (profile.age >= 16) {
     score += 10;
   }
 
-  return score;
-}
-
-
-function renderOpportunities() {
-
-  const grid = $("#opportunityGrid");
-
-  let filtered = opportunities
-    .filter(item =>
-      activeFilter === "all" ||
-      item.category === activeFilter
-    )
-    .map(item => ({
-      ...item,
-      score: calculateMatch(item)
-    }))
-    .sort((a, b) => b.score - a.score);
-
-  grid.innerHTML = "";
-
-  if (filtered.length === 0) {
-    grid.innerHTML = `
-      <p class="empty">
-        Пока нет возможностей в этой категории.
-      </p>
-    `;
-    return;
+  if (profile.time >= 4) {
+    score += 10;
   }
 
-  filtered.forEach(item => {
+  if (profile.city) {
+    score += 5;
+  }
 
-    const title =
-      currentLanguage === "kk"
-        ? item.titleKk
-        : item.title;
-
-    const description =
-      currentLanguage === "kk"
-        ? item.descriptionKk
-        : item.description;
-
-    const card = document.createElement("article");
-
-    card.className = "card";
-
-    card.innerHTML = `
-      <div class="opp-top">
-        <span class="eyebrow">${item.category.toUpperCase()}</span>
-        <span class="match-score">${item.score}% MATCH</span>
-      </div>
-
-      <h3>${escapeHTML(title)}</h3>
-
-      <p>${escapeHTML(description)}</p>
-
-      <div class="opp-meta">
-        <span>${escapeHTML(item.organization)}</span>
-        <span>${item.type}</span>
-      </div>
-
-      <button class="outline" data-open="${item.id}">
-        ${currentLanguage === "ru"
-          ? "Подробнее / запросить ↗"
-          : "Толығырақ / өтінім ↗"}
-      </button>
-    `;
-
-    grid.appendChild(card);
-  });
-
-  $$("[data-open]").forEach(button => {
-    button.addEventListener("click", () => {
-      openRequest(Number(button.dataset.open));
-    });
-  });
-
-  $("#mapRegion").textContent =
-    $("#region").value.toUpperCase();
+  return Math.min(score, 99);
 }
 
 function escapeHTML(value) {
@@ -272,362 +219,616 @@ function escapeHTML(value) {
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
-    "'": "&#039;"
+    "'": "&#39;"
   })[char]);
 }
 
+function renderOpportunities() {
+  const profile = readProfile();
+  const grid = $("#opportunityGrid");
 
-$$(".chip").forEach(button => {
+  const filtered = opportunities
+    .filter(item => {
+      return activeFilter === "all" || item.category === activeFilter;
+    })
+    .map(item => ({
+      ...item,
+      score: matchScore(item, profile)
+    }))
+    .sort((a, b) => b.score - a.score);
 
-  button.addEventListener("click", () => {
+  $("#resultCount").textContent = String(filtered.length).padStart(2, "0");
 
-    const interest = button.dataset.interest;
-
-    button.classList.toggle("active");
-
-    if (button.classList.contains("active")) {
-      selectedInterests.add(interest);
-    } else {
-      selectedInterests.delete(interest);
-    }
-
-  });
-
-});
-
-["region", "age", "time"].forEach(id => {
-  $("#" + id).addEventListener("change", renderOpportunities);
-});
-
-$("#matchBtn").addEventListener("click", () => {
-
-  renderOpportunities();
-
-  $("#discover").scrollIntoView({
-    behavior: "smooth"
-  });
-
-  showToast(
-    currentLanguage === "ru"
-      ? "Подбор обновлён по твоим интересам!"
-      : "Ұсыныстар қызығушылықтарыңа сай жаңартылды!"
-  );
-
-});
-
-
-
-$$(".filter").forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    $$(".filter").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    activeFilter = button.dataset.filter;
-
-    renderOpportunities();
-
-  });
-
-});
-
-
-let passport = JSON.parse(
-  localStorage.getItem("regionXPassport") || "[]"
-);
-
-const questNames = {
-  digital: {
-    ru: "Разработка цифрового продукта",
-    kk: "Цифрлық өнім әзірлеу"
-  },
-  business: {
-    ru: "Анализ местного бизнеса",
-    kk: "Жергілікті бизнесті талдау"
-  },
-  engineering: {
-    ru: "Инженерный вызов",
-    kk: "Инженерлік тапсырма"
-  }
-};
-
-function savePassport() {
-  localStorage.setItem(
-    "regionXPassport",
-    JSON.stringify(passport)
-  );
-}
-
-function renderPassport() {
-
-  const list = $("#skillList");
-
-  $("#skillCount").textContent = passport.length;
-
-  if (passport.length === 0) {
-    list.innerHTML = `
-      <span class="empty">
-        Пока нет добавленных заданий.
-      </span>
+  if (!filtered.length) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        Пока нет карточек в этой категории. Выбери другой фильтр.
+      </div>
     `;
     return;
   }
 
-  list.innerHTML = "";
+  grid.innerHTML = filtered.map((item, index) => `
+    <article class="opp-card" style="animation-delay:${index * 55}ms">
+      <div class="opp-top">
+        <span class="opp-category">${escapeHTML(item.category.toUpperCase())}</span>
+        <span class="opp-tag">${escapeHTML(item.type)}</span>
+      </div>
 
-  passport.forEach(skill => {
+      <h3>${escapeHTML(item.title)}</h3>
 
-    const badge = document.createElement("span");
+      <p>${escapeHTML(item.description)}</p>
 
-    badge.className = "skill-badge";
+      <div class="opp-meta">
+        <span>◷ ${escapeHTML(item.time)}</span>
+        <span>◈ ${escapeHTML(item.age)}</span>
+        <span>✦ +${item.xp} XP</span>
+      </div>
 
-    badge.textContent = skill.name + " · " + skill.date;
-
-    list.appendChild(badge);
-
-  });
-
+      <div class="opp-bottom">
+        <span class="match-score">${item.score}% MATCH</span>
+        <button class="outline" data-open-opportunity="${item.id}">
+          Подробнее ↗
+        </button>
+      </div>
+    </article>
+  `).join("");
 }
 
-$$(".quest-add").forEach(button => {
+/* CITY MAP */
 
-  button.addEventListener("click", () => {
+function setCity(cityName) {
+  const city = cities[cityName] || cities["Семей"];
 
-    const id = button.dataset.quest;
+  $("#cityName").textContent = cityName;
+  $("#cityRegion").textContent = `${city.region} · Казахстан`;
 
-    const alreadyAdded = passport.some(
-      skill => skill.id === id
+  $("#cityCoords").textContent =
+    `${city.lat.toFixed(4)}° N   ${city.lng.toFixed(4)}° E`;
+
+  $("#mapOverlayCity").textContent = `${cityName.toUpperCase()} / KZ`;
+
+  $("#open2gisLink").href =
+    `https://2gis.kz/search/${encodeURIComponent(cityName)}`;
+
+  if (mapInstance && mapProvider === "leaflet") {
+    mapInstance.flyTo(
+      [city.lat, city.lng],
+      12,
+      { duration: 1.15 }
     );
 
-    if (alreadyAdded) {
-      showToast("Это задание уже добавлено!");
-      return;
+    if (mapMarker) {
+      mapMarker.setLatLng([city.lat, city.lng]);
+    } else {
+      mapMarker = window.L.marker([city.lat, city.lng]).addTo(mapInstance);
     }
 
-    const name = questNames[id][currentLanguage];
-
-    passport.push({
-      id,
-      name,
-      date: new Date().toLocaleDateString()
-    });
-
-    savePassport();
-    renderPassport();
-
-    showToast(
-      currentLanguage === "ru"
-        ? "Добавлено в твой паспорт навыков!"
-        : "Дағдылар паспортына қосылды!"
+    mapMarker.bindPopup(
+      `<strong>${escapeHTML(cityName)}</strong><br>${escapeHTML(city.region)} · Казахстан`
+    );
+  } else if (mapInstance && mapProvider === "2gis") {
+    mapInstance.setCenter(
+      [city.lng, city.lat],
+      { duration: 1.1 }
     );
 
-  });
+    if (mapMarker) {
+      mapMarker.destroy();
+    }
 
-});
+    mapMarker = new window.mapgl.Marker(
+      mapInstance,
+      { coordinates: [city.lng, city.lat] }
+    );
+  }
+}
 
-
-const careerRoutes = {
-
-  IT: {
-    ru: [
-      "Изучи основы программирования и AI.",
-      "Создай небольшой цифровой прототип.",
-      "Найди местное IT-сообщество или наставника.",
-      "Запроси профессиональную пробу."
-    ],
-    kk: [
-      "Бағдарламалау мен AI негіздерін үйрен.",
-      "Шағын цифрлық прототип жаса.",
-      "Жергілікті IT қауымдастығын немесе тәлімгерді тап.",
-      "Кәсіби тәжірибеге өтінім бер."
-    ]
-  },
-
-  business: {
-    ru: [
-      "Изучи основы финансов и маркетинга.",
-      "Проанализируй местный бизнес.",
-      "Поговори с предпринимателем.",
-      "Предложи бизнесу свой небольшой проект."
-    ],
-    kk: [
-      "Қаржы мен маркетинг негіздерін үйрен.",
-      "Жергілікті бизнесті талда.",
-      "Кәсіпкермен сөйлес.",
-      "Бизнеске шағын жоба ұсын."
-    ]
-  },
-
-  engineering: {
-    ru: [
-      "Выбери инженерное направление.",
-      "Создай простой технический прототип.",
-      "Найди местного инженера-наставника.",
-      "Запроси профессиональную пробу."
-    ],
-    kk: [
-      "Инженерлік бағытты таңда.",
-      "Қарапайым техникалық прототип жаса.",
-      "Жергілікті инженер-тәлімгерді тап.",
-      "Кәсіби тәжірибеге өтінім бер."
-    ]
-  },
-
-  design: {
-    ru: [
-      "Изучи основы UX/UI-дизайна.",
-      "Создай дизайн местного сервиса.",
-      "Получи обратную связь специалиста.",
-      "Предложи проект местной организации."
-    ],
-    kk: [
-      "UX/UI дизайнының негіздерін үйрен.",
-      "Жергілікті сервис дизайнын жаса.",
-      "Маманнан кері байланыс ал.",
-      "Жергілікті ұйымға жоба ұсын."
-    ]
+function initLeafletMap() {
+  if (!window.L) {
+    $("#mapProvider").textContent =
+      "Карта не загрузилась. Проверь подключение к интернету.";
+    return;
   }
 
-};
+  const initialCity =
+    cities[$("#mapCitySelect").value] || cities["Семей"];
 
-$("#simulateBtn").addEventListener("click", () => {
-
-  const career = $("#career").value;
-
-  const route =
-    careerRoutes[career][currentLanguage];
-
-  const card = $("#routeCard");
-
-  card.innerHTML = `
-    <span class="eyebrow">YOUR FUTURE ROUTE</span>
-
-    ${route.map((step, index) => `
-      <div class="route-step">
-        <b>0${index + 1}</b>
-        <span>${escapeHTML(step)}</span>
-      </div>
-    `).join("")}
-
-    <small>
-      ${
-        currentLanguage === "ru"
-          ? "Это рекомендательный маршрут, а не гарантия трудоустройства."
-          : "Бұл ұсынылатын бағыт, жұмысқа орналасу кепілдігі емес."
-      }
-    </small>
-  `;
-
-  showToast(
-    currentLanguage === "ru"
-      ? "Твой карьерный маршрут построен!"
-      : "Мансап жолың құрылды!"
+  mapInstance = window.L.map(
+    "mapCanvas",
+    { scrollWheelZoom: false }
+  ).setView(
+    [initialCity.lat, initialCity.lng],
+    12
   );
 
-});
+  window.L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }
+  ).addTo(mapInstance);
 
+  mapMarker = window.L.marker(
+    [initialCity.lat, initialCity.lng]
+  ).addTo(mapInstance);
 
-
-let requests = JSON.parse(
-  localStorage.getItem("regionXRequests") || "[]"
-);
-
-function openRequest(id) {
-
-  selectedOpportunity = opportunities.find(
-    item => item.id === id
+  mapMarker.bindPopup(
+    `<strong>${escapeHTML($("#mapCitySelect").value)}</strong><br>${escapeHTML(initialCity.region)} · Казахстан`
   );
 
-  if (!selectedOpportunity) return;
+  mapProvider = "leaflet";
 
-  $("#requestOpportunity").textContent =
-    selectedOpportunity.title +
-    " — " +
-    selectedOpportunity.organization;
+  $("#mapProvider").textContent =
+    "Карта: OpenStreetMap · Leaflet";
 
-  $("#message").value =
-    currentLanguage === "ru"
-      ? "Здравствуйте! Хотел(а) бы узнать, можно ли принять участие в этой возможности."
-      : "Сәлеметсіз бе! Осы мүмкіндікке қатысуға бола ма?";
-
-  $("#requestDialog").showModal();
-
-}
-
-$("#closeDialog").addEventListener("click", () => {
-  $("#requestDialog").close();
-});
-
-$("#requestForm").addEventListener("submit", event => {
-
-  event.preventDefault();
-
-  if (!selectedOpportunity) return;
-
-  const request = {
-    id: Date.now(),
-    opportunityId: selectedOpportunity.id,
-    opportunity: selectedOpportunity.title,
-    region: $("#region").value,
-    contact: $("#contact").value.trim(),
-    message: $("#message").value.trim(),
-    createdAt: new Date().toISOString(),
-    status: "created-locally"
-  };
-
-  requests.push(request);
-
-  localStorage.setItem(
-    "regionXRequests",
-    JSON.stringify(requests)
-  );
-
-  $("#requestDialog").close();
-
-  $("#contact").value = "";
-  selectedOpportunity = null;
-
-  showToast(
-    currentLanguage === "ru"
-      ? "Запрос сохранён на этом устройстве."
-      : "Өтінім осы құрылғыда сақталды."
-  );
-
-});
-
-
-
-function showToast(message) {
-
-  const toast = $("#toast");
-
-  toast.textContent = message;
-
-  toast.classList.add("show");
+  setCity($("#mapCitySelect").value);
 
   setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2800);
-
+    if (mapInstance) {
+      mapInstance.invalidateSize();
+    }
+  }, 180);
 }
 
+function load2GIS() {
+  if (
+    !DGIS_API_KEY.trim() ||
+    DGIS_API_KEY.includes("ВСТАВЬ_КЛЮЧ")
+  ) {
+    initLeafletMap();
+    return;
+  }
 
+  const script = document.createElement("script");
 
-function initializeApp() {
+  script.src = "https://mapgl.2gis.com/api/js/v1";
+  script.async = true;
 
+  script.onload = () => {
+    try {
+      const cityName = $("#mapCitySelect").value;
+      const city = cities[cityName] || cities["Семей"];
+
+      mapInstance = new window.mapgl.Map("mapCanvas", {
+        key: DGIS_API_KEY.trim(),
+        center: [city.lng, city.lat],
+        zoom: 12
+      });
+
+      mapMarker = new window.mapgl.Marker(
+        mapInstance,
+        { coordinates: [city.lng, city.lat] }
+      );
+
+      mapProvider = "2gis";
+
+      $("#mapProvider").textContent =
+        "Карта: 2ГИС MapGL";
+
+      setCity(cityName);
+
+    } catch (error) {
+      console.error("2GIS initialization error:", error);
+
+      $("#mapCanvas").innerHTML = "";
+
+      initLeafletMap();
+
+      showToast("2ГИС не загрузился — включена резервная карта.");
+    }
+  };
+
+  script.onerror = () => {
+    initLeafletMap();
+    showToast("Не удалось загрузить 2ГИС — включена резервная карта.");
+  };
+
+  document.head.appendChild(script);
+}
+
+/* SKILL PASSPORT */
+
+function loadSkills() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem("regionXSkills") || "null"
+    );
+
+    return Array.isArray(saved)
+      ? saved
+      : defaultSkills.map(name => ({
+          name,
+          done: false
+        }));
+
+  } catch {
+    return defaultSkills.map(name => ({
+      name,
+      done: false
+    }));
+  }
+}
+
+let skills = loadSkills();
+
+function saveSkills() {
+  localStorage.setItem(
+    "regionXSkills",
+    JSON.stringify(skills)
+  );
+}
+
+function renderSkills() {
+  const list = $("#skillList");
+
+  list.innerHTML = skills.map((skill, index) => `
+    <label class="skill-item">
+      <input
+        type="checkbox"
+        data-skill-index="${index}"
+        ${skill.done ? "checked" : ""}
+      >
+      <span>${escapeHTML(skill.name)}</span>
+    </label>
+  `).join("");
+
+  const completed = skills.filter(
+    skill => skill.done
+  ).length;
+
+  $("#skillCount").textContent = completed;
+
+  const degrees = Math.round(
+    (completed / Math.max(skills.length, 1)) * 360
+  );
+
+  $("#scoreRing").style.background =
+    `conic-gradient(#f07cda 0deg, #9b6cff ${degrees}deg, #38284d ${degrees}deg 360deg)`;
+}
+
+/* FUTURE CITY SIMULATOR */
+
+function renderRoute() {
+  const routeKey = $("#careerSelect").value;
+
+  const steps =
+    careerRoutes[routeKey] || careerRoutes.IT;
+
+  $("#routeSteps").innerHTML = steps.map((step, index) => `
+    <div class="route-step">
+      <span>${String(index + 1).padStart(2, "0")}</span>
+      <div>
+        <b>${escapeHTML(step)}</b>
+        <small>
+          ${
+            index === 0
+              ? "START HERE"
+              : index === steps.length - 1
+                ? "NEXT LEVEL"
+                : "BUILD YOUR EXPERIENCE"
+          }
+        </small>
+      </div>
+    </div>
+  `).join("");
+
+  showToast("Маршрут обновлён — выбери первый шаг!");
+}
+
+/* REQUEST FORM */
+
+function openRequest(opportunityTitle = "") {
+  const dialog = $("#requestDialog");
+
+  if (opportunityTitle) {
+    $("#requestMessage").value =
+      `Хочу узнать больше о: ${opportunityTitle}`;
+  }
+
+  if (typeof dialog.showModal === "function") {
+    dialog.showModal();
+  } else {
+    dialog.setAttribute("open", "");
+  }
+}
+
+/* ANIMATIONS */
+
+function initRevealAnimations() {
+  const items = $$(".reveal");
+
+  if (!("IntersectionObserver" in window)) {
+    items.forEach(item => {
+      item.classList.add("visible");
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  items.forEach(item => observer.observe(item));
+}
+
+/* EVENT LISTENERS */
+
+function initEvents() {
+  $("#interestChips").addEventListener("click", event => {
+    const button = event.target.closest("[data-interest]");
+
+    if (!button) return;
+
+    const value = button.dataset.interest;
+
+    if (activeInterests.has(value)) {
+      if (activeInterests.size === 1) {
+        return showToast("Выбери хотя бы одно направление.");
+      }
+
+      activeInterests.delete(value);
+      button.classList.remove("active");
+
+    } else {
+      if (activeInterests.size >= 3) {
+        return showToast("Можно выбрать максимум 3 направления.");
+      }
+
+      activeInterests.add(value);
+      button.classList.add("active");
+    }
+  });
+
+  $("#matchBtn").addEventListener("click", () => {
+    localStorage.setItem(
+      "regionXProfile",
+      JSON.stringify(readProfile())
+    );
+
+    renderOpportunities();
+
+    $("#discover").scrollIntoView({
+      behavior: "smooth"
+    });
+
+    showToast("Профиль обновлён — подборка пересчитана!");
+  });
+
+  $("#filterTabs").addEventListener("click", event => {
+    const button = event.target.closest("[data-filter]");
+
+    if (!button) return;
+
+    activeFilter = button.dataset.filter;
+
+    $$(".filter-tab").forEach(tab => {
+      tab.classList.toggle("active", tab === button);
+    });
+
+    renderOpportunities();
+  });
+
+  $("#opportunityGrid").addEventListener("click", event => {
+    const button = event.target.closest("[data-open-opportunity]");
+
+    if (!button) return;
+
+    const item = opportunities.find(
+      opp => opp.id === Number(button.dataset.openOpportunity)
+    );
+
+    if (item) {
+      openRequest(item.title);
+    }
+  });
+
+  $("#mapCitySelect").addEventListener("change", event => {
+    $("#regionSelect").value = event.target.value;
+    setCity(event.target.value);
+  });
+
+  $("#regionSelect").addEventListener("change", event => {
+    $("#mapCitySelect").value = event.target.value;
+    setCity(event.target.value);
+    renderOpportunities();
+  });
+
+  $("#careerSelect").addEventListener("change", renderRoute);
+  $("#simulateBtn").addEventListener("click", renderRoute);
+
+  $("#skillList").addEventListener("change", event => {
+    const input = event.target.closest("[data-skill-index]");
+
+    if (!input) return;
+
+    skills[Number(input.dataset.skillIndex)].done =
+      input.checked;
+
+    saveSkills();
+    renderSkills();
+  });
+
+  $("#addSkillForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const input = $("#skillInput");
+    const name = input.value.trim();
+
+    if (!name) return;
+
+    if (
+      skills.some(skill =>
+        skill.name.toLowerCase() === name.toLowerCase()
+      )
+    ) {
+      return showToast("Этот навык уже есть в списке.");
+    }
+
+    skills.push({
+      name,
+      done: false
+    });
+
+    saveSkills();
+    renderSkills();
+
+    input.value = "";
+
+    showToast("Навык добавлен в Skill Passport!");
+  });
+
+  $$("[data-quest]").forEach(button => {
+    button.addEventListener("click", () => {
+      const questNames = {
+        digital: "Digital Explorer",
+        business: "Local Entrepreneur",
+        engineering: "Future Engineer"
+      };
+
+      const name =
+        questNames[button.dataset.quest] || "Local Quest";
+
+      localStorage.setItem("regionXLastQuest", name);
+
+      showToast(
+        `${name}: квест открыт! Запиши идею и добавь новый навык в паспорт.`
+      );
+
+      $("#passport").scrollIntoView({
+        behavior: "smooth"
+      });
+    });
+  });
+
+  $("#openRequestBtn").addEventListener(
+    "click",
+    () => openRequest()
+  );
+
+  $("#closeDialog").addEventListener("click", () => {
+    $("#requestDialog").close();
+  });
+
+  $("#requestDialog").addEventListener("click", event => {
+    if (event.target === $("#requestDialog")) {
+      $("#requestDialog").close();
+    }
+  });
+
+  $("#requestForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const request = {
+      nickname: $("#contactName").value.trim(),
+      type: $("#requestType").value,
+      message: $("#requestMessage").value.trim(),
+      createdAt: new Date().toISOString()
+    };
+
+    const existing = JSON.parse(
+      localStorage.getItem("regionXRequests") || "[]"
+    );
+
+    existing.push(request);
+
+    localStorage.setItem(
+      "regionXRequests",
+      JSON.stringify(existing)
+    );
+
+    $("#requestDialog").close();
+    $("#requestForm").reset();
+
+    showToast(
+      "Демо-заявка сохранена только в этом браузере."
+    );
+  });
+
+  $("#mobileMenu").addEventListener("click", () => {
+    $(".topbar").classList.toggle("menu-open");
+  });
+
+  $$(".main-nav a").forEach(link => {
+    link.addEventListener("click", () => {
+      $(".topbar").classList.remove("menu-open");
+    });
+  });
+
+  document.addEventListener("mousemove", event => {
+    const glow = $("#cursorGlow");
+
+    if (glow && window.innerWidth > 680) {
+      glow.style.left = `${event.clientX}px`;
+      glow.style.top = `${event.clientY}px`;
+    }
+  }, {
+    passive: true
+  });
+}
+
+/* RESTORE PROFILE */
+
+function restoreProfile() {
+  try {
+    const profile = JSON.parse(
+      localStorage.getItem("regionXProfile") || "null"
+    );
+
+    if (!profile) return;
+
+    if (cities[profile.city]) {
+      $("#regionSelect").value = profile.city;
+      $("#mapCitySelect").value = profile.city;
+    }
+
+    if ([14, 16, 18, 21].includes(profile.age)) {
+      $("#ageSelect").value = String(profile.age);
+    }
+
+    if ([2, 5, 8].includes(profile.time)) {
+      $("#timeSelect").value = String(profile.time);
+    }
+
+    if (
+      Array.isArray(profile.interests) &&
+      profile.interests.length
+    ) {
+      activeInterests = new Set(
+        profile.interests.slice(0, 3)
+      );
+
+      $$("[data-interest]").forEach(button => {
+        button.classList.toggle(
+          "active",
+          activeInterests.has(button.dataset.interest)
+        );
+      });
+    }
+
+  } catch (error) {
+    console.warn("Profile restore skipped:", error);
+  }
+}
+
+/* START APP */
+
+function init() {
+  restoreProfile();
   renderOpportunities();
-
-  renderPassport();
-
-  $("#mapRegion").textContent =
-    $("#region").value.toUpperCase();
-
-  console.log("REGION X successfully initialized.");
-
+  renderSkills();
+  initEvents();
+  initRevealAnimations();
+  load2GIS();
 }
 
-initializeApp();
+document.addEventListener("DOMContentLoaded", init);
