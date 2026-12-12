@@ -1,1025 +1,300 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REGION X — Explore Kazakhstan</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<!-- Leaflet: интерактивная карта -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
-<style>
-:root {
-  --bg:#082b4c;
-  --cyan:#75eaff;
-  --blue:#42bde9;
-  --white:#f3fbff;
-  --muted:#b7d5e8;
-  --border:rgba(220,245,255,.3);
-}
-
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-
-body {
-  margin:0;
-  color:var(--white);
-  font-family:Manrope,sans-serif;
-  background:
-    radial-gradient(ellipse at 15% 5%,#1b628e,transparent 40%),
-    radial-gradient(ellipse at 90% 40%,#17577e,transparent 35%),
-    linear-gradient(140deg,#061d38,#0c3b61 55%,#071d39);
-  min-height:100vh;
-}
-
-button,select,input { font:inherit; }
-button { cursor:pointer; }
-
-.container {
-  width:min(1160px,92%);
-  margin:auto;
-}
-
-.glass {
-  background:linear-gradient(135deg,rgba(220,245,255,.2),rgba(150,210,245,.08));
-  border:1px solid var(--border);
-  box-shadow:inset 0 1px 2px #ffffff33,0 18px 55px #000a1e33;
-  backdrop-filter:blur(22px);
-  border-radius:24px;
-}
-
-header {
-  position:sticky;
-  top:10px;
-  z-index:1000;
-  padding-top:12px;
-}
-
-.nav {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:14px 22px;
-  border-radius:20px;
-  background:#b4e1ff25;
-  border:1px solid var(--border);
-  backdrop-filter:blur(25px);
-}
-
-.logo {
-  font-size:21px;
-  font-weight:800;
-  letter-spacing:2px;
-}
-
-.logo span { color:var(--cyan); }
-
-.navlinks {
-  display:flex;
-  gap:25px;
-  font-size:12px;
-}
-
-.navlinks a {
-  color:var(--muted);
-  text-decoration:none;
-}
-
-.navlinks a:hover { color:white; }
-
-.primary {
-  border:0;
-  border-radius:13px;
-  padding:13px 20px;
-  background:linear-gradient(120deg,#78eaff,#42bde9);
-  color:#07304e;
-  font-weight:800;
-  box-shadow:0 0 25px #55d8f555;
-  transition:.3s;
-}
-
-.primary:hover {
-  transform:translateY(-3px);
-  box-shadow:0 0 35px #55d8f599;
-}
-
-.hero {
-  min-height:390px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:30px;
-  padding:55px 0;
-}
-
-.eyebrow {
-  color:var(--cyan);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:4px;
-  margin-bottom:18px;
-}
-
-h1 {
-  font-size:clamp(40px,6vw,66px);
-  line-height:1.08;
-  letter-spacing:-3px;
-  margin:0 0 20px;
-}
-
-.gradient {
-  background:linear-gradient(90deg,#fff,#8deeff,#65baff);
-  -webkit-background-clip:text;
-  color:transparent;
-}
-
-.hero p {
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.8;
-  max-width:470px;
-}
-
-.hero-art {
-  min-height:300px;
-  display:grid;
-  place-items:center;
-  position:relative;
-}
-
-.orbit {
-  width:245px;
-  height:245px;
-  border:1px solid #8ceaff77;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  animation:rotate 20s linear infinite;
-  box-shadow:0 0 65px #58d9f533;
-}
-
-.orbit:before,.orbit:after {
-  content:"";
-  position:absolute;
-  width:300px;
-  height:170px;
-  border:1px solid #8ceaff55;
-  border-radius:50%;
-  transform:rotate(55deg);
-}
-
-.orbit:after { transform:rotate(-55deg); }
-
-.orbit-center {
-  width:135px;
-  height:135px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  font-size:72px;
-  font-weight:800;
-  color:#c7f8ff;
-  background:radial-gradient(circle,#5eb9dc99,#124c76);
-  box-shadow:0 0 60px #5ce6ff77;
-  animation:pulse 3s infinite;
-}
-
-.float {
-  position:absolute;
-  padding:13px 17px;
-  font-size:11px;
-  animation:float 4s ease-in-out infinite;
-}
-
-.float.one { top:30px; right:0; }
-.float.two { bottom:25px; left:0; animation-delay:1s; }
-
-section { padding:48px 0; }
-
-.section-label {
-  color:var(--cyan);
-  font-size:10px;
-  letter-spacing:4px;
-  font-weight:800;
-  margin-bottom:12px;
-}
-
-.section-title {
-  font-size:clamp(27px,4vw,40px);
-  letter-spacing:-1px;
-  margin:0 0 10px;
-}
-
-.section-sub {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
-  margin-bottom:25px;
-}
-
-.map-panel { padding:18px; }
-
-.map-toolbar {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:15px;
-}
-
-.map-toolbar select,.map-toolbar input {
-  min-width:190px;
-  flex:1;
-  padding:13px 15px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:#16466a;
-  color:white;
-  outline:none;
-}
-
-.map-toolbar option { color:#082b4c; }
-
-.map-layout {
-  display:grid;
-  grid-template-columns:1fr 285px;
-  gap:16px;
-}
-
-#map {
-  width:100%;
-  height:560px;
-  border-radius:17px;
-  border:1px solid #bdefff66;
-  overflow:hidden;
-  background:#d9eaf2;
-  z-index:1;
-}
-
-.map-side {
-  padding:17px;
-  min-height:560px;
-  display:flex;
-  flex-direction:column;
-}
-
-.map-side h3 { margin:4px 0 10px; }
-
-.map-side p {
-  font-size:12px;
-  line-height:1.7;
-  color:var(--muted);
-}
-
-.city-list {
-  display:flex;
-  flex-direction:column;
-  gap:7px;
-  overflow-y:auto;
-  max-height:390px;
-  padding-right:4px;
-}
-
-.city-item {
-  border:1px solid #d4f3ff2b;
-  background:#d7f1ff12;
-  color:white;
-  text-align:left;
-  padding:10px 12px;
-  border-radius:10px;
-  transition:.2s;
-  font-size:12px;
-}
-
-.city-item:hover,.city-item.active {
-  background:#67dff333;
-  border-color:var(--cyan);
-}
-
-.city-item small {
-  display:block;
-  color:#a9d6e9;
-  margin-top:3px;
-  font-size:10px;
-}
-
-.map-hint {
-  color:#b9d9e9;
-  font-size:10px;
-  line-height:1.6;
-  margin-top:auto;
-  padding-top:14px;
-}
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin-top:15px;
-}
-
-.stat {
-  text-align:center;
-  padding:15px;
-}
-
-.stat strong {
-  display:block;
-  color:var(--cyan);
-  font-size:25px;
-}
-
-.stat span {
-  font-size:10px;
-  color:var(--muted);
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:17px;
-}
-
-.card {
-  padding:23px;
-  transition:.3s;
-}
-
-.card:hover {
-  transform:translateY(-7px);
-  border-color:var(--cyan);
-  box-shadow:0 20px 45px #00172c66;
-}
-
-.card-icon {
-  font-size:30px;
-  margin-bottom:15px;
-}
-
-.tag {
-  display:inline-block;
-  color:#a8f3ff;
-  border:1px solid #8ceaff55;
-  padding:6px 10px;
-  border-radius:30px;
-  font-size:10px;
-  margin-bottom:12px;
-}
-
-.card h3 { margin:0 0 10px; }
-
-.card p {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.7;
-}
-
-.card-link {
-  border:0;
-  background:none;
-  color:var(--cyan);
-  font-size:12px;
-  font-weight:800;
-  padding:8px 0;
-}
-
-.profile {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:20px;
-  padding:25px;
-}
-
-.field { margin-bottom:16px; }
-
-.field label {
-  display:block;
-  font-size:11px;
-  color:var(--muted);
-  margin-bottom:8px;
-}
-
-.field select {
-  width:100%;
-  padding:13px;
-  border-radius:12px;
-  background:#17466b;
-  color:white;
-  border:1px solid var(--border);
-}
-
-.result {
-  padding:22px;
-  border-radius:17px;
-  background:#64dcff19;
-  border:1px solid var(--border);
-  min-height:180px;
-}
-
-.result h3 { color:var(--cyan); }
-
-.result p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
-}
-
-footer {
-  border-top:1px solid #c5edff33;
-  margin-top:50px;
-  padding:30px 0;
-  color:var(--muted);
-  font-size:11px;
-}
-
-.footer-inner {
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
-}
-
-.toast {
-  position:fixed;
-  z-index:3000;
-  bottom:25px;
-  left:50%;
-  transform:translate(-50%,30px);
-  opacity:0;
-  background:#d6f8ff;
-  color:#07304e;
-  padding:14px 22px;
-  border-radius:13px;
-  transition:.3s;
-  pointer-events:none;
-  font-size:12px;
-  font-weight:800;
-}
-
-.toast.show {
-  opacity:1;
-  transform:translate(-50%,0);
-}
-
-.reveal {
-  opacity:0;
-  transform:translateY(22px);
-  transition:.8s;
-}
-
-.reveal.visible {
-  opacity:1;
-  transform:translateY(0);
-}
-
-/* Стиль меток Leaflet */
-.leaflet-popup-content-wrapper {
-  border-radius:12px;
-}
-
-.leaflet-popup-content {
-  font-family:Manrope,sans-serif;
-  color:#123b56;
-  font-size:12px;
-}
-
-.leaflet-control-zoom a {
-  color:#123b56 !important;
-}
-
-@keyframes rotate { to { transform:rotate(360deg); } }
-@keyframes pulse {
-  50% { box-shadow:0 0 85px #5ce6ff99; transform:scale(1.04); }
-}
-@keyframes float {
-  0%,100% { transform:translateY(0); }
-  50% { transform:translateY(-12px); }
-}
-
-@media(max-width:850px) {
-  .hero { grid-template-columns:1fr; }
-  .map-layout { grid-template-columns:1fr; }
-  .map-side { min-height:auto; }
-  .city-list { max-height:230px; }
-  .grid { grid-template-columns:1fr 1fr; }
-  .navlinks { display:none; }
-}
-
-@media(max-width:560px) {
-  .grid,.profile { grid-template-columns:1fr; }
-  #map { height:400px; }
-  .stats { grid-template-columns:1fr 1fr 1fr; }
-  h1 { font-size:43px; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REGION X — Your Future Starts Here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
+  <header class="header" id="header">
+    <nav class="nav glass">
+      <a href="#home" class="logo">REGION <span>X</span></a>
 
-<header class="container">
-  <nav class="nav">
-    <a class="logo" href="#">REGION <span>X</span></a>
-    <div class="navlinks">
-      <a href="#opportunities">Возможности</a>
-      <a href="#map-section">Карта</a>
-      <a href="#profile">Мой маршрут</a>
-    </div>
-    <a href="#profile"><button class="primary">Начать ↗</button></a>
-  </nav>
-</header>
+      <div class="nav-links">
+        <a href="#map-section">Карта</a>
+        <a href="#mentor">AI Mentor</a>
+        <a href="#opportunities">Возможности</a>
+      </div>
 
-<main class="container">
+      <a href="#mentor" class="nav-button">Найти свой путь ↗</a>
+    </nav>
+  </header>
 
-<section class="hero">
-  <div>
-    <div class="eyebrow">YOUR CITY. YOUR FUTURE.</div>
-    <h1>Твой город.<br><span class="gradient">Твой следующий шаг.</span></h1>
-    <p>Открывай возможности Казахстана. Изучай города, находи новые направления и создавай собственный путь.</p>
-    <a href="#map-section"><button class="primary">Исследовать карту ↗</button></a>
-  </div>
+  <main>
+    <!-- HERO -->
+    <section class="hero container" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">✦ LOCAL POTENTIAL NETWORK</div>
 
-  <div class="hero-art">
-    <div class="orbit"><div class="orbit-center">X</div></div>
-    <div class="float glass one">✦ Explore Kazakhstan</div>
-    <div class="float glass two">◈ Your next move</div>
-  </div>
-</section>
+        <h1>
+          Твой город.<br>
+          <span>Твоё будущее.</span>
+        </h1>
 
-<section id="map-section" class="reveal">
-  <div class="section-label">01 / EXPLORE KAZAKHSTAN</div>
-  <h2 class="section-title">Открой свою страну.</h2>
-  <p class="section-sub">Выбирай область или город. Изучай реальные улицы, дороги и населённые пункты на карте.</p>
+        <p>
+          Открывай возможности своего региона, развивай навыки
+          и создавай будущее там, где хочешь.
+        </p>
 
-  <div class="map-panel glass">
-
-    <div class="map-toolbar">
-      <select id="regionFilter">
-        <option value="all">Все области и города</option>
-      </select>
-
-      <input id="citySearch" type="search" placeholder="Найти город...">
-
-      <button class="primary" id="showAll">Весь Казахстан</button>
-    </div>
-
-    <div class="map-layout">
-      <div id="map"></div>
-
-      <aside class="map-side glass">
-        <div class="eyebrow">REGION EXPLORER</div>
-        <h3 id="selectedCity">Казахстан</h3>
-        <p id="selectedDescription">Выбери город на карте или в списке, чтобы посмотреть его расположение.</p>
-
-        <div class="city-list" id="cityList"></div>
-
-        <div class="map-hint">
-          Карта использует OpenStreetMap. Можно приближать, отдалять и перемещать карту.
+        <div class="hero-buttons">
+          <a href="#mentor" class="button primary">Начать с AI Mentor ↗</a>
+          <a href="#map-section" class="button secondary">Исследовать карту</a>
         </div>
-      </aside>
-    </div>
 
-    <div class="stats">
-      <div class="stat glass">
-        <strong>17</strong>
-        <span>областей</span>
-      </div>
-      <div class="stat glass">
-        <strong>3</strong>
-        <span>города респ. значения</span>
-      </div>
-      <div class="stat glass">
-        <strong id="cityCount">0</strong>
-        <span>городов на карте</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="profile" class="reveal">
-  <div class="section-label">02 / PERSONAL START</div>
-  <h2 class="section-title">С чего начнём?</h2>
-  <p class="section-sub">Выбери город и интерес, чтобы получить идею для первого шага.</p>
-
-  <div class="profile glass">
-    <div>
-      <div class="field">
-        <label>ТВОЙ ГОРОД</label>
-        <select id="profileCity"></select>
+        <div class="hero-note">
+          ✧ Твой потенциал не зависит от города
+        </div>
       </div>
 
-      <div class="field">
-        <label>ТВОЙ ИНТЕРЕС</label>
-        <select id="interest">
-          <option value="IT">IT и технологии</option>
-          <option value="business">Бизнес</option>
-          <option value="design">Дизайн и творчество</option>
-          <option value="science">Наука</option>
-          <option value="engineering">Инженерия</option>
-          <option value="media">Медиа</option>
-        </select>
+      <div class="hero-visual">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit-center">X</div>
+        <div class="floating-card card-one glass">✦ Discover your potential</div>
+        <div class="floating-card card-two glass">Kazakhstan · 2026</div>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="section container" id="map-section">
+      <div class="section-heading">
+        <div class="eyebrow">01 / EXPLORE</div>
+        <h2>Открой свою страну.</h2>
+        <p>Исследуй города и области Казахстана.</p>
       </div>
 
-      <button class="primary" id="findBtn">Подобрать мой первый шаг ↗</button>
-    </div>
-
-    <div class="result" id="personalResult">
-      <div class="eyebrow">YOUR PERSONAL ROUTE</div>
-      <h3>Твой путь начинается здесь</h3>
-      <p>Выбери город и направление, чтобы получить персональную идею.</p>
-    </div>
-  </div>
-</section>
-
-<section id="opportunities" class="reveal">
-  <div class="section-label">03 / DISCOVER</div>
-  <h2 class="section-title">Открой новые возможности.</h2>
-  <p class="section-sub">Попробуй себя в разных направлениях.</p>
-
-  <div class="grid">
-    <article class="card glass">
-      <div class="card-icon">⌘</div>
-      <span class="tag">TECHNOLOGY</span>
-      <h3>Digital Start</h3>
-      <p>Программирование, аналитика и цифровые проекты.</p>
-      <button class="card-link" data-action="Digital Start">Исследовать ↗</button>
-    </article>
-
-    <article class="card glass">
-      <div class="card-icon">◇</div>
-      <span class="tag">BUSINESS</span>
-      <h3>Business Lab</h3>
-      <p>Предпринимательство, идеи и решение местных проблем.</p>
-      <button class="card-link" data-action="Business Lab">Исследовать ↗</button>
-    </article>
-
-    <article class="card glass">
-      <div class="card-icon">✳</div>
-      <span class="tag">CREATIVITY</span>
-      <h3>Creative Space</h3>
-      <p>Дизайн, визуальные проекты и креативное мышление.</p>
-      <button class="card-link" data-action="Creative Space">Исследовать ↗</button>
-    </article>
-
-    <article class="card glass">
-      <div class="card-icon">⌬</div>
-      <span class="tag">ENGINEERING</span>
-      <h3>Future Makers</h3>
-      <p>Инженерные решения и создание прототипов.</p>
-      <button class="card-link" data-action="Future Makers">Исследовать ↗</button>
-    </article>
-
-    <article class="card glass">
-      <div class="card-icon">◎</div>
-      <span class="tag">SCIENCE</span>
-      <h3>Research Club</h3>
-      <p>Исследования, данные и проверка гипотез.</p>
-      <button class="card-link" data-action="Research Club">Исследовать ↗</button>
-    </article>
-
-    <article class="card glass">
-      <div class="card-icon">✦</div>
-      <span class="tag">MEDIA</span>
-      <h3>Media Project</h3>
-      <p>Истории о людях, местах и возможностях Казахстана.</p>
-      <button class="card-link" data-action="Media Project">Исследовать ↗</button>
-    </article>
-  </div>
-</section>
-
-<section class="reveal">
-  <div class="glass" style="padding:35px;text-align:center">
-    <div class="eyebrow">YOUR FUTURE STARTS HERE</div>
-    <h2 class="section-title">Твой город — твои возможности.</h2>
-    <p class="section-sub">Изучи. Попробуй. Создай.</p>
-    <a href="#map-section"><button class="primary">Исследовать Казахстан ↗</button></a>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="container footer-inner">
-    <strong>REGION X — Local Potential Network</strong>
-    <span>Made for local futures · 2026</span>
-  </div>
-</footer>
-
-<div class="toast" id="toast"></div>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-<script>
-// Области и города Казахстана.
-// Координаты используются для расположения меток на карте.
-
-const regions = [
-  "Абайская область",
-  "Акмолинская область",
-  "Актюбинская область",
-  "Алматинская область",
-  "Атырауская область",
-  "Западно-Казахстанская область",
-  "Жамбылская область",
-  "Жетісу",
-  "Карагандинская область",
-  "Костанайская область",
-  "Кызылординская область",
-  "Мангистауская область",
-  "Павлодарская область",
-  "Северо-Казахстанская область",
-  "Туркестанская область",
-  "Ұлытау",
-  "Восточно-Казахстанская область",
-  "Город Астана",
-  "Город Алматы",
-  "Город Шымкент"
-];
-
-const cities = [
-  {name:"Семей",region:"Абайская область",lat:50.411,lon:80.227},
-  {name:"Курчатов",region:"Абайская область",lat:50.756,lon:78.541},
-
-  {name:"Кокшетау",region:"Акмолинская область",lat:53.283,lon:69.383},
-  {name:"Степногорск",region:"Акмолинская область",lat:52.350,lon:71.885},
-  {name:"Щучинск",region:"Акмолинская область",lat:52.935,lon:70.189},
-  {name:"Атбасар",region:"Акмолинская область",lat:51.806,lon:68.357},
-
-  {name:"Актобе",region:"Актюбинская область",lat:50.283,lon:57.167},
-  {name:"Алга",region:"Актюбинская область",lat:49.899,lon:57.334},
-  {name:"Хромтау",region:"Актюбинская область",lat:50.251,lon:58.436},
-
-  {name:"Қонаев",region:"Алматинская область",lat:43.883,lon:77.067},
-  {name:"Каскелен",region:"Алматинская область",lat:43.201,lon:76.622},
-  {name:"Талгар",region:"Алматинская область",lat:43.303,lon:77.232},
-  {name:"Есик",region:"Алматинская область",lat:43.355,lon:77.460},
-
-  {name:"Атырау",region:"Атырауская область",lat:47.094,lon:51.923},
-  {name:"Кульсары",region:"Атырауская область",lat:46.953,lon:54.019},
-
-  {name:"Уральск",region:"Западно-Казахстанская область",lat:51.227,lon:51.386},
-  {name:"Аксай",region:"Западно-Казахстанская область",lat:51.168,lon:53.034},
-
-  {name:"Тараз",region:"Жамбылская область",lat:42.900,lon:71.367},
-  {name:"Шу",region:"Жамбылская область",lat:43.598,lon:73.761},
-  {name:"Каратау",region:"Жамбылская область",lat:43.178,lon:70.467},
-
-  {name:"Талдыкорган",region:"Жетісу",lat:45.015,lon:78.373},
-  {name:"Жаркент",region:"Жетісу",lat:44.166,lon:80.006},
-  {name:"Ушарал",region:"Жетісу",lat:46.170,lon:80.939},
-
-  {name:"Караганда",region:"Карагандинская область",lat:49.806,lon:73.085},
-  {name:"Темиртау",region:"Карагандинская область",lat:50.054,lon:72.964},
-  {name:"Балхаш",region:"Карагандинская область",lat:46.843,lon:74.995},
-  {name:"Сарань",region:"Карагандинская область",lat:49.791,lon:72.840},
-
-  {name:"Костанай",region:"Костанайская область",lat:53.214,lon:63.624},
-  {name:"Рудный",region:"Костанайская область",lat:52.972,lon:63.116},
-  {name:"Аркалык",region:"Костанайская область",lat:50.249,lon:66.911},
-  {name:"Лисаковск",region:"Костанайская область",lat:52.547,lon:62.493},
-
-  {name:"Кызылорда",region:"Кызылординская область",lat:44.848,lon:65.482},
-  {name:"Байконур",region:"Кызылординская область",lat:45.623,lon:63.316},
-
-  {name:"Актау",region:"Мангистауская область",lat:43.653,lon:51.160},
-  {name:"Жанаозен",region:"Мангистауская область",lat:43.341,lon:52.855},
-  {name:"Форт-Шевченко",region:"Мангистауская область",lat:44.507,lon:50.263},
-
-  {name:"Павлодар",region:"Павлодарская область",lat:52.287,lon:76.967},
-  {name:"Экибастуз",region:"Павлодарская область",lat:51.723,lon:75.322},
-  {name:"Аксу",region:"Павлодарская область",lat:52.040,lon:76.927},
-
-  {name:"Петропавловск",region:"Северо-Казахстанская область",lat:54.873,lon:69.150},
-  {name:"Булаево",region:"Северо-Казахстанская область",lat:54.906,lon:70.442},
-
-  {name:"Туркестан",region:"Туркестанская область",lat:43.301,lon:68.269},
-  {name:"Кентау",region:"Туркестанская область",lat:43.516,lon:68.505},
-  {name:"Сарыагаш",region:"Туркестанская область",lat:41.461,lon:69.167},
-  {name:"Арыс",region:"Туркестанская область",lat:42.430,lon:68.805},
-
-  {name:"Жезказган",region:"Ұлытау",lat:47.783,lon:67.710},
-  {name:"Сатпаев",region:"Ұлытау",lat:47.900,lon:67.533},
-
-  {name:"Усть-Каменогорск",region:"Восточно-Казахстанская область",lat:49.948,lon:82.628},
-  {name:"Риддер",region:"Восточно-Казахстанская область",lat:50.355,lon:83.513},
-  {name:"Зайсан",region:"Восточно-Казахстанская область",lat:47.467,lon:84.871},
-
-  {name:"Астана",region:"Город Астана",lat:51.169,lon:71.449},
-  {name:"Алматы",region:"Город Алматы",lat:43.239,lon:76.945},
-  {name:"Шымкент",region:"Город Шымкент",lat:42.315,lon:69.586}
-];
-
-// Создаём карту
-const map = L.map("map", {
-  scrollWheelZoom:true
-}).setView([48.2,67.5],5);
-
-// Настоящие картографические тайлы OpenStreetMap
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom:19,
-  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-}).addTo(map);
-
-// Слой меток
-const markersLayer = L.layerGroup().addTo(map);
-let markerByName = {};
-
-function makeMarker(city) {
-  const marker = L.circleMarker([city.lat,city.lon], {
-    radius:7,
-    color:"#ffffff",
-    weight:2,
-    fillColor:"#16bfe9",
-    fillOpacity:1
-  });
-
-  marker.bindPopup(`
-    <strong>${city.name}</strong><br>
-    ${city.region}<br>
-    <span>REGION X · Kazakhstan</span>
-  `);
-
-  marker.on("click", () => selectCity(city));
-  marker.addTo(markersLayer);
-  markerByName[city.name] = marker;
-}
-
-cities.forEach(makeMarker);
-
-document.getElementById("cityCount").textContent = cities.length;
-
-// Заполняем фильтр областей
-const regionFilter = document.getElementById("regionFilter");
-
-regions.forEach(region => {
-  const option = document.createElement("option");
-  option.value = region;
-  option.textContent = region;
-  regionFilter.appendChild(option);
-});
-
-// Заполняем список городов
-const cityList = document.getElementById("cityList");
-
-function renderCityList(list) {
-  cityList.innerHTML = "";
-
-  list.forEach(city => {
-    const button = document.createElement("button");
-    button.className = "city-item";
-    button.innerHTML = `${city.name}<small>${city.region}</small>`;
-    button.addEventListener("click", () => {
-      selectCity(city);
-      map.flyTo([city.lat,city.lon],11,{duration:1.2});
-      markerByName[city.name].openPopup();
-    });
-    cityList.appendChild(button);
-  });
-}
-
-renderCityList(cities);
-
-function selectCity(city) {
-  document.getElementById("selectedCity").textContent = city.name;
-  document.getElementById("selectedDescription").textContent =
-    city.name + " — " + city.region +
-    ". Изучай город и открывай возможности своего региона.";
-
-  document.getElementById("profileCity").value = city.name;
-
-  document.querySelectorAll(".city-item").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.textContent.startsWith(city.name)
-    );
-  });
-}
-
-// Фильтр по области
-regionFilter.addEventListener("change", () => {
-  const region = regionFilter.value;
-  const filtered = region === "all"
-    ? cities
-    : cities.filter(city => city.region === region);
-
-  markersLayer.clearLayers();
-  markerByName = {};
-  filtered.forEach(makeMarker);
-  renderCityList(filtered);
-
-  if (filtered.length) {
-    const bounds = L.latLngBounds(
-      filtered.map(city => [city.lat,city.lon])
-    );
-    map.fitBounds(bounds.pad(.25));
-    document.getElementById("selectedCity").textContent =
-      region === "all" ? "Казахстан" : region;
-    document.getElementById("selectedDescription").textContent =
-      "На карте показаны города выбранной области.";
-  }
-});
-
-// Поиск города
-document.getElementById("citySearch").addEventListener("input", event => {
-  const query = event.target.value.trim().toLowerCase();
-  const region = regionFilter.value;
-
-  const filtered = cities.filter(city => {
-    const matchesName = city.name.toLowerCase().includes(query);
-    const matchesRegion = region === "all" || city.region === region;
-    return matchesName && matchesRegion;
-  });
-
-  renderCityList(filtered);
-});
-
-// Показать весь Казахстан
-document.getElementById("showAll").addEventListener("click", () => {
-  regionFilter.value = "all";
-  document.getElementById("citySearch").value = "";
-  renderCityList(cities);
-
-  markersLayer.clearLayers();
-  markerByName = {};
-  cities.forEach(makeMarker);
-
-  map.flyTo([48.2,67.5],5,{duration:1.2});
-  document.getElementById("selectedCity").textContent = "Казахстан";
-  document.getElementById("selectedDescription").textContent =
-    "На карте показаны города всех 17 областей и трёх городов республиканского значения.";
-});
-
-// Профиль пользователя
-const suggestions = {
-  IT:"Попробуй создать цифровой сервис, который решает одну проблему жителей твоего города.",
-  business:"Найди местную проблему и придумай бизнес-идею, которая поможет её решить.",
-  design:"Создай концепцию нового пространства или сервиса для своего города.",
-  science:"Выбери проблему региона, собери данные и сформулируй исследовательскую гипотезу.",
-  engineering:"Придумай прототип устройства или инженерное решение для местной задачи.",
-  media:"Создай историю о людях, местах и возможностях своего города."
-};
-
-const profileCity = document.getElementById("profileCity");
-
-cities.forEach(city => {
-  const option = document.createElement("option");
-  option.value = city.name;
-  option.textContent = city.name;
-  profileCity.appendChild(option);
-});
-
-document.getElementById("findBtn").addEventListener("click", () => {
-  const city = profileCity.value;
-  const interest = document.getElementById("interest").value;
-
-  document.getElementById("personalResult").innerHTML = `
-    <div class="eyebrow">YOUR PERSONAL ROUTE</div>
-    <h3>Твой первый шаг в городе ${city}</h3>
-    <p>${suggestions[interest]}</p>
-    <button class="primary" id="saveRoute">Сохранить маршрут</button>
-  `;
-
-  document.getElementById("saveRoute").addEventListener("click", () => {
-    localStorage.setItem("regionXRoute",JSON.stringify({
-      city,
-      interest,
-      suggestion:suggestions[interest]
-    }));
-    showToast("Маршрут сохранён на устройстве!");
-  });
-  showToast("Твой маршрут готов!");
-});
-
-// Карточки возможностей
-document.querySelectorAll("[data-action]").forEach(button => {
-  button.addEventListener("click", () => {
-    showToast("Выбрано направление: " + button.dataset.action);
-    document.getElementById("profile").scrollIntoView({behavior:"smooth"});
-  });
-});
-
-// Уведомления
-function showToast(message) {
-  const toast = document.getElementById("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"),2600);
-}
-
-// Анимация появления секций
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-},{threshold:.1});
-
-document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-</script>
-
+      <div class="map-container glass">
+        <div class="map-controls">
+          <select id="regionFilter">
+            <option value="all">Все области</option>
+          </select>
+
+          <input id="citySearch" type="search" placeholder="Найти город...">
+
+          <button class="button primary" id="showAll">Весь Казахстан</button>
+        </div>
+
+        <div class="map-layout">
+          <div id="map"></div>
+
+          <aside class="map-sidebar">
+            <div class="eyebrow">REGION EXPLORER</div>
+            <h3 id="selectedCity">Казахстан</h3>
+            <p id="selectedDescription">
+              Выбери город на карте.
+            </p>
+            <div id="cityList" class="city-list"></div>
+          </aside>
+        </div>
+
+        <div class="map-stats">
+          <div><strong>17</strong><span>областей</span></div>
+          <div><strong>3</strong><span>города респ. значения</span></div>
+          <div><strong id="cityCount">0</strong><span>городов</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI CAREER MENTOR -->
+    <section class="section container" id="mentor">
+      <div class="section-heading">
+        <div class="eyebrow">02 / YOUR AI CAREER MENTOR</div>
+        <h2>Найди своё направление.</h2>
+        <p>Расскажи о своих интересах и получи персональный маршрут развития.</p>
+      </div>
+
+      <div class="mentor-layout">
+        <div class="mentor-form glass">
+          <div class="status">● AI MENTOR ACTIVE</div>
+
+          <label for="mentorCity">Твой город</label>
+          <select id="mentorCity"></select>
+
+          <label for="mentorInterest">Что тебе интересно?</label>
+          <select id="mentorInterest">
+            <option>IT и технологии</option>
+            <option>Бизнес и предпринимательство</option>
+            <option>Дизайн и творчество</option>
+            <option>Наука и исследования</option>
+            <option>Инженерия и робототехника</option>
+            <option>Медиа и коммуникации</option>
+            <option>Право и общество</option>
+          </select>
+
+          <label for="mentorAbout">Расскажи о себе</label>
+          <textarea id="mentorAbout" maxlength="700"
+            placeholder="Например: люблю математику, интересуюсь программированием..."></textarea>
+
+          <button class="button primary full" id="buildRoute">
+            Создать мой маршрут ↗
+          </button>
+
+          <small>
+            Не указывай личные данные: адрес, телефон или название школы.
+          </small>
+        </div>
+
+        <div class="mentor-result glass" id="mentorResult">
+          <div class="eyebrow">YOUR PERSONAL ROUTE</div>
+          <h3>Твой потенциал — больше, чем кажется.</h3>
+          <p>
+            Заполни информацию слева. AI Mentor поможет подобрать
+            направления, навыки и первый шаг.
+          </p>
+          <div class="result-decoration">✧</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI CHAT -->
+    <section class="section container" id="chat-section">
+      <div class="section-heading">
+        <div class="eyebrow">03 / ASK YOUR AI</div>
+        <h2>Поговори с AI Mentor.</h2>
+        <p>Задавай вопросы о профессиях, проектах и развитии в своём регионе.</p>
+      </div>
+
+      <div class="chat glass">
+        <div class="chat-header">
+          <div class="avatar">X</div>
+          <div>
+            <strong>REGION X Mentor</strong>
+            <small>● AI assistant</small>
+          </div>
+          <button id="clearChat" class="clear-chat">Очистить ↻</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="message assistant">
+            <div class="bubble">
+              Привет! Я помогу тебе найти подходящее направление,
+              придумать проект и определить следующие шаги.
+              О чём хочешь поговорить?
+            </div>
+          </div>
+        </div>
+
+        <div class="suggestions">
+          <button class="suggestion">Какие профессии мне подойдут?</button>
+          <button class="suggestion">Какой проект я могу создать?</button>
+          <button class="suggestion">Как развиваться в моём городе?</button>
+        </div>
+
+        <form id="chatForm" class="chat-input">
+          <input id="chatInput" maxlength="1200"
+            placeholder="Напиши свой вопрос..." required>
+          <button type="submit">➤</button>
+        </form>
+
+        <small class="chat-disclaimer">
+          AI может ошибаться. Проверяй актуальность возможностей и информации.
+        </small>
+      </div>
+    </section>
+
+    <!-- OPPORTUNITIES -->
+    <section class="section container" id="opportunities">
+      <div class="section-heading">
+        <div class="eyebrow">04 / DISCOVER</div>
+        <h2>Открой новые возможности.</h2>
+        <p>Выбери направление, которое хочешь исследовать.</p>
+      </div>
+
+      <div class="opportunity-grid">
+        <article class="op-card glass">
+          <div class="op-icon">⌘</div>
+          <span>TECHNOLOGY</span>
+          <h3>Digital Start</h3>
+          <p>Программирование, данные и цифровые решения.</p>
+          <button data-interest="IT и технологии">Исследовать ↗</button>
+        </article>
+
+        <article class="op-card glass">
+          <div class="op-icon">◇</div>
+          <span>BUSINESS</span>
+          <h3>Business Lab</h3>
+          <p>Предпринимательство и развитие идей.</p>
+          <button data-interest="Бизнес и предпринимательство">Исследовать ↗</button>
+        </article>
+
+        <article class="op-card glass">
+          <div class="op-icon">✳</div>
+          <span>CREATIVITY</span>
+          <h3>Creative Space</h3>
+          <p>Дизайн, творчество и визуальные проекты.</p>
+          <button data-interest="Дизайн и творчество">Исследовать ↗</button>
+        </article>
+
+        <article class="op-card glass">
+          <div class="op-icon">⌬</div>
+          <span>ENGINEERING</span>
+          <h3>Future Makers</h3>
+          <p>Инженерия, робототехника и прототипирование.</p>
+          <button data-interest="Инженерия и робототехника">Исследовать ↗</button>
+        </article>
+
+        <article class="op-card glass">
+          <div class="op-icon">◎</div>
+          <span>SCIENCE</span>
+          <h3>Research Club</h3>
+          <p>Исследования и научные проекты.</p>
+          <button data-interest="Наука и исследования">Исследовать ↗</button>
+        </article>
+
+        <article class="op-card glass">
+          <div class="op-icon">✦</div>
+          <span>COMMUNITY</span>
+          <h3>Local Impact</h3>
+          <p>Волонтёрство и полезные инициативы.</p>
+          <button data-interest="Медиа и коммуникации">Исследовать ↗</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILL PASSPORT -->
+    <section class="section container" id="passport">
+      <div class="passport glass">
+        <div>
+          <div class="eyebrow">05 / SKILL PASSPORT</div>
+          <h2>Маленькие шаги.<br><span>Большой прогресс.</span></h2>
+          <p>Сохраняй навыки и отмечай свои достижения.</p>
+        </div>
+
+        <div class="progress-area">
+          <div class="progress-circle" id="progressCircle">
+            <strong id="progressNumber">0%</strong>
+          </div>
+          <div>
+            <strong id="progressTitle">Твой путь начинается</strong>
+            <small id="progressCaption">Добавь первый навык</small>
+          </div>
+        </div>
+
+        <div class="skill-add">
+          <input id="skillInput" maxlength="100"
+            placeholder="Добавить навык или шаг...">
+          <button id="addSkill" class="button primary">Добавить +</button>
+        </div>
+
+        <ul id="skillList" class="skill-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <strong>REGION <span>X</span></strong>
+    <span>Local Potential Network · Kazakhstan</span>
+    <a href="#home">Наверх ↑</a>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
