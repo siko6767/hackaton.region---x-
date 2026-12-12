@@ -1,25 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100b1e">
-  <meta name="description" content="REGION X — находи возможности, развивай навыки и открывай потенциал своего региона.">
+  <meta name="description" content="REGION X — discover opportunities and build your future in your region.">
 
-  <title>REGION X — Discover Your Next Move</title>
+  <title>REGION X — Your Future Starts Here</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-    crossorigin=""
-  >
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -42,27 +36,20 @@
       </span>
     </a>
 
-    <nav class="main-nav">
+    <nav class="main-nav" id="mainNav">
       <a href="#discover">Возможности</a>
       <a href="#sprint">7 дней</a>
       <a href="#map-section">Карта</a>
       <a href="#quests">Квесты</a>
-      <a href="#passport">Профиль навыков</a>
+      <a href="#passport">Мои навыки</a>
     </nav>
 
     <div class="top-actions">
-      <span class="live-dot">
-        <i></i> MVP / LIVE DEMO
-      </span>
-
-      <a class="top-cta" href="#profile">
-        Начать <span>↗</span>
-      </a>
+      <span class="live-dot"><i></i> LIVE DEMO</span>
+      <a class="top-cta" href="#quickStart">Начать <span>↗</span></a>
     </div>
 
-    <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">
-      ☰
-    </button>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">☰</button>
 
   </header>
 
@@ -83,19 +70,17 @@
         <h1>
           Твой регион.
           <br>
-          <span class="gradient-text hero-title-line">
-            Твои возможности.
-          </span>
+          <span class="gradient-text">Твои возможности.</span>
         </h1>
 
         <p class="hero-lead">
           Открывай локальные возможности, пробуй себя в реальных задачах
-          и собирай собственную траекторию будущего.
+          и создавай собственную траекторию будущего.
         </p>
 
         <div class="hero-buttons">
 
-          <a class="button button-primary" href="#profile">
+          <a class="button button-primary" href="#quickStart">
             Найти свой маршрут <span>↗</span>
           </a>
 
@@ -107,7 +92,6 @@
         </div>
 
         <div class="hero-proof">
-
           <div class="proof-avatars">
             <span>R</span>
             <span>X</span>
@@ -118,80 +102,92 @@
             <strong>Начни с малого</strong>
             <small>Один навык может открыть новый путь</small>
           </div>
-
         </div>
 
       </div>
 
 
-      <!-- HERO ANIMATION -->
+      <!-- INTERACTIVE QUICK START -->
 
-      <div class="hero-art reveal delay-1">
+      <div class="quick-start-card reveal delay-1" id="quickStart">
 
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="orbit orbit-three"></div>
+        <div class="quick-start-top">
+          <span class="quick-start-label">REGION X / START HERE</span>
+          <span class="quick-start-status"><i></i> READY</span>
+        </div>
 
-        <div class="hero-core">
+        <div class="quick-start-heading">
 
-          <span class="core-small">REGION</span>
+          <span class="quick-start-icon">✦</span>
 
-          <strong>X</strong>
+          <h2>Твоё будущее начинается с одного шага.</h2>
 
-          <span class="core-line"></span>
+          <p>
+            Выбери город и интерес. Мы подберём первое задание,
+            которое ты сможешь выполнить самостоятельно.
+          </p>
 
-          <span class="core-caption">
-            POTENTIAL
-            <br>
-            DETECTED
+        </div>
+
+        <label class="field-group">
+          <span>ТВОЙ ГОРОД</span>
+          <select id="quickCity"></select>
+        </label>
+
+        <label class="field-group">
+          <span>ЧТО ТЕБЕ ИНТЕРЕСНО?</span>
+
+          <select id="quickInterest">
+            <option value="IT">IT & Digital</option>
+            <option value="business">Business</option>
+            <option value="engineering">Engineering</option>
+            <option value="design">Design</option>
+            <option value="science">Science</option>
+            <option value="media">Media</option>
+          </select>
+        </label>
+
+        <button class="button button-primary quick-start-button" id="quickGenerate">
+          Создать мой первый шаг <span>↗</span>
+        </button>
+
+        <div class="quick-result" id="quickResult" hidden>
+
+          <div class="quick-result-top">
+            <span>YOUR FIRST MISSION</span>
+            <span>01 / 01</span>
+          </div>
+
+          <h3 id="quickTaskTitle">Твоё первое задание</h3>
+
+          <p id="quickTaskDescription"></p>
+
+          <div class="quick-task-output">
+            <span>ТВОЙ РЕЗУЛЬТАТ</span>
+            <strong id="quickTaskOutput"></strong>
+          </div>
+
+          <button class="quick-done-button" id="quickDone">
+            ✓ Я начал(а) выполнение
+          </button>
+
+          <span class="quick-saved-message" id="quickSaved">
+            Прогресс сохраняется на этом устройстве.
           </span>
 
-        </div>
-
-        <div class="float-card float-card-one">
-
-          <span class="float-icon violet">✦</span>
-
-          <div>
-            <b>New path found</b>
-            <small>Local opportunity</small>
-          </div>
-
-          <span class="float-arrow">↗</span>
+          <a class="quick-next-link" href="#sprint">
+            Посмотреть план на 7 дней →
+          </a>
 
         </div>
 
-        <div class="float-card float-card-two">
-
-          <span class="float-icon lime">◈</span>
-
-          <div>
-            <b>Skill unlocked</b>
-            <small>Creative thinking</small>
-          </div>
-
-        </div>
-
-        <div class="float-card float-card-three">
-
-          <span class="float-icon pink">◎</span>
-
-          <div>
-            <b>Potential radar</b>
-            <small>Ready to explore</small>
-          </div>
-
-        </div>
-
-        <div class="art-coordinate coordinate-one">
-          50°24' N / 80°14' E
-        </div>
-
-        <div class="art-coordinate coordinate-two">
-          KZ / 01
+        <div class="quick-start-footer">
+          <span>◈ PERSONALIZED START</span>
+          <span>~ 2 MINUTES</span>
         </div>
 
       </div>
+
 
       <div class="hero-bottomline">
         <span>01 / DISCOVER</span>
@@ -232,36 +228,15 @@
 
         <div class="panel-topline">
           <span>01 — YOUR PROFILE</span>
-
-          <span class="panel-status">
-            <i></i> LOCAL MATCH ENGINE
-          </span>
+          <span class="panel-status"><i></i> LOCAL MATCH ENGINE</span>
         </div>
-
 
         <div class="profile-grid">
 
           <label class="field-group">
             <span>ТВОЙ ГОРОД</span>
-
-            <select id="regionSelect">
-              <option value="Семей">Семей</option>
-              <option value="Караганда">Караганда</option>
-              <option value="Талдыкорган">Талдыкорган</option>
-              <option value="Кокшетау">Кокшетау</option>
-              <option value="Туркестан">Туркестан</option>
-              <option value="Усть-Каменогорск">Усть-Каменогорск</option>
-              <option value="Павлодар">Павлодар</option>
-              <option value="Костанай">Костанай</option>
-              <option value="Актобе">Актобе</option>
-              <option value="Атырау">Атырау</option>
-              <option value="Уральск">Уральск</option>
-              <option value="Кызылорда">Кызылорда</option>
-              <option value="Тараз">Тараз</option>
-              <option value="Петропавловск">Петропавловск</option>
-            </select>
+            <select id="regionSelect"></select>
           </label>
-
 
           <label class="field-group">
             <span>ВОЗРАСТ</span>
@@ -273,7 +248,6 @@
               <option value="21">21+ лет</option>
             </select>
           </label>
-
 
           <label class="field-group">
             <span>СКОЛЬКО ВРЕМЕНИ ЕСТЬ?</span>
@@ -363,7 +337,7 @@
 
         <p>
           Подборка меняется вместе с твоим профилем.
-          Это демонстрационные примеры, а не подтверждённые вакансии.
+          Карточки пока демонстрационные, а не реальные предложения организаций.
         </p>
 
       </div>
@@ -372,31 +346,17 @@
       <div class="opportunity-toolbar reveal">
 
         <div class="result-count">
-          <strong id="resultCount">06</strong>
+          <strong id="resultCount">08</strong>
           <span>ВАРИАНТОВ НАЙДЕНО</span>
         </div>
 
         <div class="filter-tabs" id="filterTabs">
 
-          <button class="filter-tab active" data-filter="all">
-            Все
-          </button>
-
-          <button class="filter-tab" data-filter="IT">
-            IT
-          </button>
-
-          <button class="filter-tab" data-filter="business">
-            Бизнес
-          </button>
-
-          <button class="filter-tab" data-filter="engineering">
-            Инженерия
-          </button>
-
-          <button class="filter-tab" data-filter="design">
-            Дизайн
-          </button>
+          <button class="filter-tab active" data-filter="all">Все</button>
+          <button class="filter-tab" data-filter="IT">IT</button>
+          <button class="filter-tab" data-filter="business">Бизнес</button>
+          <button class="filter-tab" data-filter="engineering">Инженерия</button>
+          <button class="filter-tab" data-filter="design">Дизайн</button>
 
         </div>
 
@@ -407,13 +367,13 @@
 
       <div class="demo-disclaimer">
         ⓘ DEMO DATA — примеры возможностей для демонстрации интерфейса.
-        Перед реальным запуском замените их подтверждёнными предложениями организаций.
+        Для реального запуска добавьте проверенные предложения организаций.
       </div>
 
     </section>
 
 
-    <!-- NEW: 7 DAY LOCAL SPRINT -->
+    <!-- 7 DAY SPRINT -->
 
     <section class="section-shell sprint-section" id="sprint">
 
@@ -428,15 +388,13 @@
           <h2>
             Одна неделя.
             <br>
-            <span class="gradient-text">
-              Один реальный результат.
-            </span>
+            <span class="gradient-text">Один реальный результат.</span>
           </h2>
         </div>
 
         <p>
-          Не жди идеального момента. Пройди семь небольших шагов,
-          проверь свою идею и создай первый проект для своего региона.
+          Семь небольших шагов помогут проверить идею,
+          создать первый проект и показать результат.
         </p>
 
       </div>
@@ -445,16 +403,11 @@
       <div class="sprint-shell">
 
 
-        <!-- ANIMATED VISUAL -->
-
         <div class="sprint-visual reveal">
 
           <div class="sprint-visual-top">
             <span>REGION X / PROJECT MODE</span>
-
-            <span class="sprint-live">
-              <i></i> ACTIVE
-            </span>
+            <span class="sprint-live"><i></i> ACTIVE</span>
           </div>
 
 
@@ -470,21 +423,14 @@
                 </linearGradient>
               </defs>
 
-              <path
-                class="sprint-path-base"
-                d="M30 270 C95 245 95 170 165 180 S240 245 295 155 S365 110 425 35"
-              />
+              <path class="sprint-path-base" d="M30 270 C95 245 95 170 165 180 S240 245 295 155 S365 110 425 35"/>
 
-              <path
-                class="sprint-path-glow"
-                d="M30 270 C95 245 95 170 165 180 S240 245 295 155 S365 110 425 35"
-              />
+              <path class="sprint-path-glow" d="M30 270 C95 245 95 170 165 180 S240 245 295 155 S365 110 425 35"/>
 
               <circle class="sprint-node" cx="30" cy="270" r="7"/>
               <circle class="sprint-node" cx="165" cy="180" r="7"/>
               <circle class="sprint-node" cx="295" cy="155" r="7"/>
               <circle class="sprint-node" cx="425" cy="35" r="7"/>
-
               <circle class="sprint-node-ring" cx="425" cy="35" r="15"/>
 
             </svg>
@@ -493,13 +439,11 @@
             <div class="sprint-orbit sprint-orbit-one"></div>
             <div class="sprint-orbit sprint-orbit-two"></div>
 
-
             <div class="sprint-core">
               <span>YOUR NEXT</span>
               <strong>7</strong>
               <small>DAY SPRINT</small>
             </div>
-
 
             <div class="sprint-floating sprint-float-one">
               01 / DISCOVER
@@ -533,23 +477,16 @@
         </div>
 
 
-        <!-- INTERACTIVE TASKS -->
-
         <div class="sprint-workspace reveal delay-1">
 
           <div class="sprint-workspace-top">
 
             <div>
-              <span class="sprint-kicker">
-                YOUR PERSONAL ACTION PLAN
-              </span>
-
+              <span class="sprint-kicker">YOUR PERSONAL ACTION PLAN</span>
               <h3>Твой план на 7 дней.</h3>
             </div>
 
-            <div class="sprint-counter" id="sprintProgressText">
-              0 / 7
-            </div>
+            <div class="sprint-counter" id="sprintProgressText">0 / 7</div>
 
           </div>
 
@@ -558,7 +495,6 @@
             <span>ОБЩИЙ ПРОГРЕСС</span>
             <span id="sprintPercent">0%</span>
           </div>
-
 
           <div
             class="sprint-progress-track"
@@ -572,9 +508,7 @@
             <span id="sprintProgressFill"></span>
           </div>
 
-
           <div class="sprint-task-list" id="sprintTasks"></div>
-
 
           <div class="sprint-actions">
 
@@ -587,7 +521,6 @@
             </button>
 
           </div>
-
 
           <p class="sprint-footnote">
             ◈ Прогресс сохраняется на этом устройстве.
@@ -620,8 +553,8 @@
         </div>
 
         <p>
-          Выбирай город и изучай его на интерактивной карте.
-          Маркер показывает центр города.
+          Выбирай город и исследуй его на интерактивной карте.
+          Пока отображается центр города, а не проверенные организации.
         </p>
 
       </div>
@@ -633,81 +566,35 @@
 
           <div class="map-sidebar-top">
             <span class="map-label">REGION RADAR</span>
-
-            <span class="map-live">
-              <i></i> MAP ACTIVE
-            </span>
+            <span class="map-live"><i></i> MAP ACTIVE</span>
           </div>
 
-
           <h3>
-            Исследуй
-            <br>
+            Исследуй<br>
             <span class="gradient-text">свой город.</span>
           </h3>
-
 
           <p class="map-desc">
             Локальные точки роста начинаются с места,
             в котором ты живёшь.
           </p>
 
-
           <label class="field-group map-select">
-
             <span>ВЫБЕРИ ГОРОД</span>
-
-            <select id="mapCitySelect">
-              <option>Семей</option>
-              <option>Караганда</option>
-              <option>Талдыкорган</option>
-              <option>Кокшетау</option>
-              <option>Туркестан</option>
-              <option>Усть-Каменогорск</option>
-              <option>Павлодар</option>
-              <option>Костанай</option>
-              <option>Актобе</option>
-              <option>Атырау</option>
-              <option>Уральск</option>
-              <option>Кызылорда</option>
-              <option>Тараз</option>
-              <option>Петропавловск</option>
-            </select>
-
+            <select id="mapCitySelect"></select>
           </label>
 
-
           <div class="city-info">
-
-            <span class="city-info-label">
-              SELECTED LOCATION
-            </span>
-
+            <span class="city-info-label">SELECTED LOCATION</span>
             <strong id="cityName">Семей</strong>
-
-            <small id="cityRegion">
-              Абайская область · Казахстан
-            </small>
-
-            <div class="city-coords" id="cityCoords">
-              50.4111° N 80.2275° E
-            </div>
-
+            <small id="cityRegion">Абайская область · Казахстан</small>
+            <div class="city-coords" id="cityCoords">50.4111° N 80.2275° E</div>
           </div>
-
 
           <div class="map-legend">
-            <span>
-              <i class="legend-dot city-dot"></i>
-              Центр города
-            </span>
-
-            <span>
-              <i class="legend-dot opportunity-dot"></i>
-              Возможности (будут добавлены)
-            </span>
+            <span><i class="legend-dot city-dot"></i> Центр города</span>
+            <span><i class="legend-dot opportunity-dot"></i> Организации — в разработке</span>
           </div>
-
 
           <a
             class="button button-map"
@@ -760,8 +647,7 @@
           </div>
 
           <h2>
-            Не просто смотри.
-            <br>
+            Не просто смотри.<br>
             <span class="gradient-text">Пробуй.</span>
           </h2>
         </div>
@@ -779,14 +665,9 @@
         <article class="quest-card quest-purple reveal">
 
           <div class="quest-number">QUEST / 01</div>
-
           <div class="quest-symbol">⌘</div>
 
-          <h3>
-            Digital
-            <br>
-            Explorer
-          </h3>
+          <h3>Digital<br>Explorer</h3>
 
           <p>
             Разбери цифровую проблему своего города
@@ -798,7 +679,7 @@
             <span>+ 30 XP</span>
           </div>
 
-          <button class="quest-button" data-quest="digital">
+          <button class="quest-button" data-quest="IT">
             Начать квест <span>↗</span>
           </button>
 
@@ -808,14 +689,9 @@
         <article class="quest-card quest-lime reveal delay-1">
 
           <div class="quest-number">QUEST / 02</div>
-
           <div class="quest-symbol">↗</div>
 
-          <h3>
-            Local
-            <br>
-            Entrepreneur
-          </h3>
+          <h3>Local<br>Entrepreneur</h3>
 
           <p>
             Найди локальную потребность
@@ -837,14 +713,9 @@
         <article class="quest-card quest-pink reveal delay-2">
 
           <div class="quest-number">QUEST / 03</div>
-
           <div class="quest-symbol">⌁</div>
 
-          <h3>
-            Future
-            <br>
-            Engineer
-          </h3>
+          <h3>Future<br>Engineer</h3>
 
           <p>
             Набросай прототип, который сделает
@@ -881,8 +752,7 @@
           </div>
 
           <h2>
-            А что, если
-            <br>
+            А что, если<br>
             <span class="gradient-text">начать здесь?</span>
           </h2>
 
@@ -892,7 +762,6 @@
           </p>
 
           <label class="field-group simulator-select">
-
             <span>ТВОЁ НАПРАВЛЕНИЕ</span>
 
             <select id="careerSelect">
@@ -902,7 +771,6 @@
               <option value="design">Design & Media</option>
               <option value="science">Science & Research</option>
             </select>
-
           </label>
 
           <button class="button button-primary" id="simulateBtn">
@@ -912,7 +780,7 @@
         </div>
 
 
-        <div class="route-panel" id="routePanel">
+        <div class="route-panel">
 
           <div class="route-panel-top">
             <span>YOUR NEXT STEPS</span>
@@ -923,7 +791,6 @@
 
             <div class="route-step">
               <span>01</span>
-
               <div>
                 <b>Выбери интерес</b>
                 <small>Начальная точка</small>
@@ -932,7 +799,6 @@
 
             <div class="route-step">
               <span>02</span>
-
               <div>
                 <b>Проверь навык на практике</b>
                 <small>Мини-проект или квест</small>
@@ -941,10 +807,9 @@
 
             <div class="route-step">
               <span>03</span>
-
               <div>
-                <b>Найди наставника</b>
-                <small>Обратная связь и следующий шаг</small>
+                <b>Найди обратную связь</b>
+                <small>Следующий шаг</small>
               </div>
             </div>
 
@@ -993,18 +858,14 @@
         <div class="passport-score">
 
           <div class="score-ring" id="scoreRing">
-
             <div>
               <strong id="skillCount">0</strong>
               <small>SKILLS</small>
             </div>
-
           </div>
 
           <span class="score-caption">
-            YOUR GROWTH
-            <br>
-            IN PROGRESS
+            YOUR GROWTH<br>IN PROGRESS
           </span>
 
         </div>
@@ -1013,22 +874,17 @@
         <div class="passport-content">
 
           <div class="passport-top">
-
             <div>
               <span class="passport-label">SKILL COLLECTION</span>
               <h3>Что ты уже умеешь?</h3>
             </div>
 
             <span class="local-save">● LOCAL SAVE</span>
-
           </div>
-
 
           <div class="skill-list" id="skillList"></div>
 
-
           <form class="add-skill-form" id="addSkillForm">
-
             <input
               id="skillInput"
               type="text"
@@ -1037,14 +893,11 @@
               aria-label="Новый навык"
             >
 
-            <button type="submit" aria-label="Добавить навык">
-              ＋
-            </button>
-
+            <button type="submit" aria-label="Добавить навык">＋</button>
           </form>
 
           <p class="local-note">
-            Навыки хранятся локально в твоём браузере.
+            Навыки пока хранятся локально в браузере.
           </p>
 
         </div>
@@ -1061,17 +914,13 @@
       <div class="reverse-card">
 
         <div class="reverse-art">
-
           <div class="reverse-orbit"></div>
 
-          <div class="reverse-core">
-            R<span>X</span>
-          </div>
+          <div class="reverse-core">R<span>X</span></div>
 
           <div class="reverse-node node-a">IDEA</div>
           <div class="reverse-node node-b">TALENT</div>
           <div class="reverse-node node-c">ACTION</div>
-
         </div>
 
 
@@ -1083,15 +932,15 @@
           </div>
 
           <h2>
-            Пусть возможности
-            <br>
+            Пусть возможности<br>
             <span class="gradient-text">найдут тебя.</span>
           </h2>
 
           <p>
-            Организации могут публиковать реальные задачи,
-            а молодые участники — откликаться и предлагать помощь.
-            В этой демо-версии заявки сохраняются на устройстве.
+            Организации смогут публиковать задачи,
+            а молодые участники — находить проекты
+            и предлагать свои идеи.
+            Сейчас форма работает в демонстрационном режиме.
           </p>
 
           <button class="button button-primary" id="openRequestBtn">
@@ -1112,25 +961,18 @@
   <footer class="footer section-shell">
 
     <a class="brand" href="#home">
-
-      <span class="brand-mark">
-        R<span>X</span>
-      </span>
+      <span class="brand-mark">R<span>X</span></span>
 
       <span class="brand-name">
         REGION<span> X</span>
         <small>LOCAL POTENTIAL NETWORK</small>
       </span>
-
     </a>
 
-
     <p>
-      Большие перемены начинаются
-      <br>
+      Большие перемены начинаются<br>
       с возможностей рядом.
     </p>
-
 
     <div class="footer-right">
       <span>REGION X · 2026</span>
@@ -1144,39 +986,26 @@
 
   <dialog id="requestDialog" class="request-dialog">
 
-    <form id="requestForm" method="dialog">
+    <form id="requestForm">
 
       <div class="dialog-top">
-
         <span>REVERSE OPPORTUNITY / DEMO</span>
 
-        <button
-          type="button"
-          id="closeDialog"
-          aria-label="Закрыть"
-        >
-          ×
-        </button>
-
+        <button type="button" id="closeDialog" aria-label="Закрыть">×</button>
       </div>
 
-
       <h3>
-        Сделай первый
-        <br>
+        Сделай первый<br>
         <span class="gradient-text">шаг.</span>
       </h3>
 
-
       <p>
-        Демо-заявка останется только в этом браузере.
-        Не указывай личные контакты или чувствительные данные.
+        Это демонстрационная заявка.
+        Не указывай личные контакты и чувствительные данные.
       </p>
 
-
       <label class="field-group">
-
-        <span>КАК ТЕБЯ НАЗЫВАТЬ? (МОЖНО ПСЕВДОНИМ)</span>
+        <span>ИМЯ ИЛИ ПСЕВДОНИМ</span>
 
         <input
           id="contactName"
@@ -1185,25 +1014,19 @@
           placeholder="Например, Alex"
           required
         >
-
       </label>
 
-
       <label class="field-group">
-
         <span>ЧЕМ ХОЧЕШЬ ЗАНЯТЬСЯ?</span>
 
         <select id="requestType">
           <option>Хочу попробовать локальный проект</option>
-          <option>Ищу ментора или обратную связь</option>
+          <option>Ищу обратную связь</option>
           <option>Хочу предложить свою идею</option>
         </select>
-
       </label>
 
-
       <label class="field-group">
-
         <span>СООБЩЕНИЕ</span>
 
         <textarea
@@ -1212,14 +1035,9 @@
           rows="3"
           placeholder="Коротко опиши свою идею..."
         ></textarea>
-
       </label>
 
-
-      <button
-        class="button button-primary dialog-submit"
-        type="submit"
-      >
+      <button class="button button-primary dialog-submit" type="submit">
         Сохранить демо-заявку <span>↗</span>
       </button>
 
@@ -1228,23 +1046,12 @@
   </dialog>
 
 
-  <!-- TOAST -->
-
-  <div
-    class="toast"
-    id="toast"
-    role="status"
-    aria-live="polite"
-  ></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 
-  <!-- SCRIPTS -->
+  <!-- EXTERNAL LIBRARIES -->
 
-  <script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-    crossorigin=""
-  ></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <script src="app.js"></script>
 
