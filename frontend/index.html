@@ -2,841 +2,815 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100b1e">
-  <meta name="description" content="REGION X — discover your opportunities.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REGION X — Your Next Move</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <title>REGION X — Your Next Move</title>
+<style>
+:root {
+  --blue: #a7f5ff;
+  --cyan: #4eeaff;
+  --deep: #061b38;
+  --glass: rgba(193, 249, 255, .13);
+  --line: rgba(220, 252, 255, .35);
+}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+html { scroll-behavior: smooth; }
 
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="styles.css">
+body {
+  font-family: 'Manrope', sans-serif;
+  color: #f3fdff;
+  background:
+    radial-gradient(ellipse at 15% 10%, #247d9c 0%, transparent 38%),
+    radial-gradient(ellipse at 85% 30%, #285a91 0%, transparent 38%),
+    linear-gradient(145deg, #071a35, #123b65 55%, #06152d);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(91,239,255,.12), transparent 55%);
+}
+
+a { color: inherit; text-decoration: none; }
+
+button, select { font: inherit; }
+
+button { cursor: pointer; }
+
+.glass {
+  background: linear-gradient(135deg,
+    rgba(255,255,255,.24),
+    rgba(174,245,255,.08) 45%,
+    rgba(255,255,255,.13));
+  border: 1px solid var(--line);
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.45),
+    0 18px 55px rgba(0,0,0,.22),
+    0 0 30px rgba(83,226,255,.09);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.nav-wrap {
+  position: sticky;
+  top: 12px;
+  z-index: 20;
+  width: min(1160px, 94%);
+  margin: 12px auto 0;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 22px;
+  border-radius: 22px;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.logo span { color: var(--cyan); }
+
+.nav-links {
+  display: flex;
+  gap: 27px;
+  font-size: 12px;
+  color: #d8f7ff;
+}
+
+.nav-links a { transition: .25s; }
+.nav-links a:hover { color: var(--cyan); }
+
+.nav-button, .primary, .secondary {
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 14px;
+  padding: 12px 19px;
+  color: white;
+  background: linear-gradient(135deg, #65dff4, #3489c8);
+  box-shadow: 0 5px 25px rgba(72,218,255,.25);
+  transition: .3s;
+}
+
+.nav-button:hover, .primary:hover, .secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(72,218,255,.4);
+}
+
+.hero {
+  width: min(1160px, 92%);
+  margin: 85px auto 65px;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 45px;
+  min-height: 480px;
+}
+
+.eyebrow {
+  color: #9df3ff;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -4px;
+  max-width: 650px;
+}
+
+.hero h1 span {
+  display: block;
+  background: linear-gradient(90deg, #fff, #8ff3ff, #8ebaff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: #c8e9f5;
+  line-height: 1.8;
+  margin: 23px 0 28px;
+  max-width: 440px;
+  font-size: 14px;
+}
+
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.secondary {
+  background: rgba(255,255,255,.1);
+  box-shadow: none;
+}
+
+.hero-art {
+  position: relative;
+  height: 420px;
+  display: grid;
+  place-items: center;
+}
+
+.orbit {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(157,244,255,.4);
+  border-radius: 50%;
+  animation: rotate 18s linear infinite;
+}
+
+.orbit.two {
+  width: 260px;
+  height: 370px;
+  transform: rotate(55deg);
+  border-color: rgba(255,255,255,.25);
+  animation-direction: reverse;
+}
+
+.orbit.three {
+  width: 380px;
+  height: 240px;
+  transform: rotate(-35deg);
+  border-style: dashed;
+  animation-duration: 28s;
+}
+
+@keyframes rotate { to { transform: rotate(360deg); } }
+
+.core {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: radial-gradient(circle at 35% 25%,
+    rgba(255,255,255,.6),
+    rgba(75,205,237,.25) 45%,
+    rgba(19,72,127,.5));
+  border: 1px solid rgba(255,255,255,.6);
+  box-shadow: 0 0 70px rgba(92,235,255,.45),
+    inset 0 0 35px rgba(255,255,255,.2);
+  animation: float 4s ease-in-out infinite;
+}
+
+.core strong {
+  font-size: 70px;
+  line-height: 1;
+  text-shadow: 0 0 30px #b5faff;
+}
+
+.core small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #d7fbff;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+.float-card {
+  position: absolute;
+  padding: 13px 17px;
+  border-radius: 16px;
+  font-size: 11px;
+  animation: float 5s ease-in-out infinite;
+}
+
+.float-card.one { top: 55px; right: 0; }
+.float-card.two { bottom: 65px; left: 0; animation-delay: 1s; }
+
+.section {
+  width: min(1160px, 92%);
+  margin: 90px auto;
+  scroll-margin-top: 100px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.section-head h2 {
+  font-size: clamp(27px, 4vw, 42px);
+  letter-spacing: -1.5px;
+}
+
+.section-head p {
+  color: #b8dce9;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.start-panel {
+  border-radius: 28px;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+}
+
+.field label {
+  display: block;
+  color: #c8f4ff;
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+
+.field select {
+  width: 100%;
+  padding: 14px;
+  color: white;
+  background: rgba(5,36,67,.7);
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 12px;
+  outline: none;
+}
+
+.field select option { background: #123b65; }
+
+.start-panel .primary { white-space: nowrap; }
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.opportunity {
+  padding: 22px;
+  border-radius: 22px;
+  transition: .35s;
+  position: relative;
+  overflow: hidden;
+}
+
+.opportunity::after {
+  content: "";
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: rgba(95,235,255,.12);
+  filter: blur(30px);
+  right: -60px;
+  top: -60px;
+}
+
+.opportunity:hover {
+  transform: translateY(-8px);
+  border-color: rgba(159,248,255,.8);
+}
+
+.tag {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 30px;
+  background: rgba(105,230,255,.16);
+  color: #a9f5ff;
+  font-size: 10px;
+  margin-bottom: 18px;
+}
+
+.opportunity h3 { font-size: 18px; margin-bottom: 9px; }
+.opportunity p { color: #c3e2ef; font-size: 12px; line-height: 1.7; }
+.opportunity .details { margin: 17px 0; color: #9deeff; font-size: 11px; }
+
+.opportunity button {
+  width: 100%;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 11px;
+  background: rgba(255,255,255,.12);
+  color: white;
+  padding: 11px;
+  transition: .25s;
+}
+
+.opportunity button:hover { background: rgba(92,222,255,.28); }
+
+.map-panel {
+  border-radius: 28px;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: center;
+}
+
+.map-visual {
+  min-height: 300px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(110,235,255,.2), transparent 55%),
+    linear-gradient(145deg, rgba(5,43,76,.8), rgba(30,93,135,.5));
+  border: 1px solid rgba(255,255,255,.22);
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.map-visual::before, .map-visual::after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(143,239,255,.2);
+  border-radius: 45% 55% 62% 38%;
+  transform: rotate(35deg);
+}
+
+.map-visual::after {
+  width: 180px;
+  height: 280px;
+  transform: rotate(-25deg);
+}
+
+.map-point {
+  position: absolute;
+  z-index: 2;
+  border: 0;
+  border-radius: 50%;
+  width: 13px;
+  height: 13px;
+  background: #9ff7ff;
+  box-shadow: 0 0 0 7px rgba(117,237,255,.15), 0 0 24px #8ef5ff;
+  transition: .3s;
+}
+
+.map-point:hover { transform: scale(1.7); }
+
+.map-point.p1 { top: 28%; left: 37%; }
+.map-point.p2 { top: 48%; left: 63%; }
+.map-point.p3 { top: 68%; left: 45%; }
+.map-point.p4 { top: 35%; left: 73%; }
+
+.map-info h3 { font-size: 25px; margin-bottom: 12px; }
+.map-info p { color: #c1e4ef; font-size: 13px; line-height: 1.8; }
+.city-list { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 20px; }
+
+.city {
+  padding: 10px 14px;
+  color: #e8fbff;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.09);
+  transition: .25s;
+}
+
+.city:hover, .city.active {
+  background: rgba(104,229,255,.25);
+  border-color: #9ef5ff;
+}
+
+.quest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.quest {
+  padding: 24px;
+  border-radius: 22px;
+  min-height: 190px;
+  transition: .3s;
+}
+
+.quest:hover { transform: translateY(-7px) scale(1.01); }
+.quest .symbol { font-size: 30px; margin-bottom: 18px; }
+.quest h3 { margin-bottom: 9px; }
+.quest p { color: #c3e2ef; font-size: 12px; line-height: 1.7; }
+
+.passport {
+  border-radius: 28px;
+  padding: 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.passport h2 { font-size: 30px; margin-bottom: 10px; }
+.passport p { color: #c5e7f1; font-size: 13px; line-height: 1.7; }
+
+.skill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.skill {
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: rgba(125,233,255,.14);
+  border: 1px solid rgba(255,255,255,.2);
+  font-size: 11px;
+}
+
+footer {
+  width: min(1160px, 92%);
+  margin: 80px auto 25px;
+  padding: 25px 0;
+  border-top: 1px solid rgba(255,255,255,.2);
+  display: flex;
+  justify-content: space-between;
+  color: #b8dce9;
+  font-size: 11px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%, 100px);
+  background: rgba(9,44,73,.95);
+  border: 1px solid rgba(155,245,255,.5);
+  border-radius: 14px;
+  padding: 14px 20px;
+  z-index: 50;
+  transition: .35s;
+  box-shadow: 0 10px 35px rgba(0,0,0,.3);
+}
+
+.toast.show { transform: translate(-50%, 0); }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:850px) {
+  .hero { grid-template-columns: 1fr; margin-top: 55px; }
+  .hero-art { height: 330px; }
+  .start-panel { grid-template-columns: 1fr 1fr; }
+  .results, .quest-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+}
+
+@media(max-width:560px) {
+  .hero h1 { letter-spacing: -2px; }
+  .start-panel, .results, .quest-grid, .map-panel { grid-template-columns: 1fr; }
+  .start-panel, .map-panel { padding: 20px; }
+  .passport { flex-direction: column; align-items: flex-start; }
+  .section { margin: 65px auto; }
+  .section-head { align-items: flex-start; flex-direction: column; }
+  footer { flex-direction: column; gap: 10px; }
+}
+</style>
 </head>
 
 <body>
 
-  <div class="cursor-glow" id="cursorGlow"></div>
-  <div class="noise"></div>
+<div class="nav-wrap">
+<nav class="glass">
+  <a class="logo" href="#">REGION <span>X</span></a>
+  <div class="nav-links">
+    <a href="#start">Найти возможности</a>
+    <a href="#map">Карта</a>
+    <a href="#quests">Квесты</a>
+    <a href="#passport">Профиль</a>
+  </div>
+  <a class="nav-button" href="#start">Начать ↗</a>
+</nav>
+</div>
 
-  <!-- NAVIGATION -->
-
-  <header class="topbar">
-
-    <a class="brand" href="#home">
-      <span class="brand-mark">R<span>X</span></span>
-      <span class="brand-name">
-        REGION<span> X</span>
-        <small>LOCAL POTENTIAL NETWORK</small>
-      </span>
-    </a>
-
-    <nav class="main-nav" id="mainNav">
-      <a href="#discover">Возможности</a>
-      <a href="#sprint">7 дней</a>
-      <a href="#map-section">Карта</a>
-      <a href="#quests">Квесты</a>
-      <a href="#passport">Мои навыки</a>
-    </nav>
-
-    <div class="top-actions">
-      <span class="live-dot"><i></i> LIVE DEMO</span>
-      <a class="top-cta" href="#quickStart">Начать <span>↗</span></a>
+<header class="hero">
+  <div>
+    <div class="eyebrow">YOUR REGION · YOUR FUTURE</div>
+    <h1>Твой город.<span>Твой следующий шаг.</span></h1>
+    <p>Найди возможности рядом. Попробуй себя в реальных задачах и открой свой путь.</p>
+    <div class="hero-actions">
+      <a class="primary" href="#start">Найти свой маршрут ↗</a>
+      <a class="secondary" href="#map">Исследовать карту</a>
     </div>
-
-    <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">
-      ☰
-    </button>
-
-  </header>
-
-
-  <main>
-
-    <!-- SIMPLE GLASS HERO -->
-
-    <section class="hero section-shell" id="home">
-
-      <div class="hero-copy reveal">
-
-        <div class="eyebrow">
-          <span class="eyebrow-line"></span>
-          YOUR REGION. YOUR NEXT MOVE.
-        </div>
-
-        <h1>
-          Твой город.
-          <br>
-          <span class="gradient-text">Твой следующий шаг.</span>
-        </h1>
-
-        <p class="hero-lead">
-          Найди возможности рядом. Начни с одного действия.
-        </p>
-
-        <div class="hero-buttons">
-          <a class="button button-primary" href="#quickStart">
-            Найти свой путь <span>↗</span>
-          </a>
-        </div>
-
-        <div class="hero-minimal-meta">
-          <span><i></i> 14 ГОРОДОВ</span>
-          <span>6 НАПРАВЛЕНИЙ</span>
-          <span>ТВОЙ ТЕМП</span>
-        </div>
-
-      </div>
-
-
-      <!-- GLASS START CARD -->
-
-      <div class="hero-visual reveal delay-1">
-
-        <div class="hero-orbit hero-orbit-one"></div>
-        <div class="hero-orbit hero-orbit-two"></div>
-        <div class="hero-glow-ball"></div>
-
-        <div class="hero-floating-label floating-label-top">
-          <span class="floating-label-icon">✦</span>
-          <span>YOUR FUTURE / 01</span>
-        </div>
-
-        <div class="quick-start-card" id="quickStart">
-
-          <div class="quick-start-top">
-            <span class="quick-start-label">START YOUR JOURNEY</span>
-            <span class="quick-start-status"><i></i> READY</span>
-          </div>
-
-          <div class="quick-start-heading">
-            <h2>С чего начнём?</h2>
-            <p>Выбери город и направление.</p>
-          </div>
-
-          <label class="field-group">
-            <span>ТВОЙ ГОРОД</span>
-            <select id="quickCity"></select>
-          </label>
-
-          <label class="field-group">
-            <span>ТВОЙ ИНТЕРЕС</span>
-            <select id="quickInterest">
-              <option value="IT">IT & Digital</option>
-              <option value="business">Business</option>
-              <option value="engineering">Engineering</option>
-              <option value="design">Design</option>
-              <option value="science">Science</option>
-              <option value="media">Media</option>
-            </select>
-          </label>
-
-          <button class="button button-primary quick-start-button" id="quickGenerate">
-            Подобрать мой первый шаг <span>↗</span>
-          </button>
-
-          <div class="quick-result" id="quickResult" hidden>
-
-            <div class="quick-result-top">
-              <span>YOUR FIRST MISSION</span>
-              <span>01 / 01</span>
-            </div>
-
-            <h3 id="quickTaskTitle">Первое задание</h3>
-            <p id="quickTaskDescription"></p>
-
-            <div class="quick-task-output">
-              <span>ТВОЙ РЕЗУЛЬТАТ</span>
-              <strong id="quickTaskOutput"></strong>
-            </div>
-
-            <button class="quick-done-button" id="quickDone">
-              ✓ Я начал(а) выполнение
-            </button>
-
-            <span class="quick-saved-message" id="quickSaved">
-              Прогресс сохраняется на этом устройстве.
-            </span>
-
-            <a class="quick-next-link" href="#sprint">
-              Перейти к плану на 7 дней →
-            </a>
-
-          </div>
-
-          <div class="quick-start-footer">
-            <span>PERSONALIZED FOR YOU</span>
-            <span>~ 2 MIN</span>
-          </div>
-
-        </div>
-
-        <div class="hero-floating-label floating-label-bottom">
-          <span class="floating-pulse"></span>
-          SMALL STEP. BIG POTENTIAL.
-        </div>
-
-      </div>
-
-
-      <div class="hero-bottomline">
-        <span>01 / DISCOVER</span>
-        <span>SCROLL TO EXPLORE ↓</span>
-        <span>MADE FOR LOCAL FUTURES</span>
-      </div>
-
-    </section>
-
-
-    <!-- PROFILE -->
-
-    <section class="section-shell profile-section" id="profile">
-
-      <div class="section-heading reveal">
-        <div>
-          <div class="eyebrow">
-            <span class="eyebrow-line"></span>
-            PERSONAL PROFILE
-          </div>
-          <h2>Настрой свой <span class="gradient-text">маршрут.</span></h2>
-        </div>
-        <p>Расскажи немного о себе, чтобы получить более подходящую подборку.</p>
-      </div>
-
-      <div class="profile-panel reveal">
-
-        <div class="panel-topline">
-          <span>01 — YOUR PROFILE</span>
-          <span class="panel-status"><i></i> LOCAL MATCH ENGINE</span>
-        </div>
-
-        <div class="profile-grid">
-
-          <label class="field-group">
-            <span>ТВОЙ ГОРОД</span>
-            <select id="regionSelect"></select>
-          </label>
-
-          <label class="field-group">
-            <span>ВОЗРАСТ</span>
-            <select id="ageSelect">
-              <option value="14">14–15 лет</option>
-              <option value="16" selected>16–17 лет</option>
-              <option value="18">18–20 лет</option>
-              <option value="21">21+ лет</option>
-            </select>
-          </label>
-
-          <label class="field-group">
-            <span>СКОЛЬКО ВРЕМЕНИ ЕСТЬ?</span>
-            <select id="timeSelect">
-              <option value="2">1–3 часа в неделю</option>
-              <option value="5" selected>4–6 часов в неделю</option>
-              <option value="8">7+ часов в неделю</option>
-            </select>
-          </label>
-
-        </div>
-
-        <div class="interest-area">
-          <div class="interest-label">
-            <span>ЧТО ТЕБЕ ИНТЕРЕСНО?</span>
-            <small>Выбери до 3 направлений</small>
-          </div>
-
-          <div class="interest-chips" id="interestChips">
-            <button class="interest-chip active" data-interest="IT">⌘ IT & DIGITAL</button>
-            <button class="interest-chip" data-interest="business">↗ BUSINESS</button>
-            <button class="interest-chip" data-interest="engineering">⌁ ENGINEERING</button>
-            <button class="interest-chip" data-interest="design">✳ DESIGN</button>
-            <button class="interest-chip" data-interest="science">⚛ SCIENCE</button>
-            <button class="interest-chip" data-interest="media">◉ MEDIA</button>
-          </div>
-        </div>
-
-        <div class="profile-footer">
-          <span class="privacy-note">◈ Профиль сохраняется только в этом браузере.</span>
-          <button class="button button-primary" id="matchBtn">
-            Подобрать возможности <span>↗</span>
-          </button>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- OPPORTUNITIES -->
-
-    <section class="section-shell opportunities-section" id="discover">
-
-      <div class="section-heading reveal">
-        <div>
-          <div class="eyebrow">
-            <span class="eyebrow-line"></span>
-            MATCHED FOR YOU
-          </div>
-          <h2>Точки твоего <span class="gradient-text">роста.</span></h2>
-        </div>
-        <p>Идеи и задания, которые помогут попробовать себя в новом направлении.</p>
-      </div>
-
-      <div class="opportunity-toolbar reveal">
-
-        <div class="result-count">
-          <strong id="resultCount">08</strong>
-          <span>ВАРИАНТОВ НАЙДЕНО</span>
-        </div>
-
-        <div class="filter-tabs" id="filterTabs">
-          <button class="filter-tab active" data-filter="all">Все</button>
-          <button class="filter-tab" data-filter="IT">IT</button>
-          <button class="filter-tab" data-filter="business">Бизнес</button>
-          <button class="filter-tab" data-filter="engineering">Инженерия</button>
-          <button class="filter-tab" data-filter="design">Дизайн</button>
-        </div>
-
-      </div>
-
-      <div class="opportunity-grid" id="opportunityGrid" aria-live="polite"></div>
-
-      <div class="demo-disclaimer">
-        ⓘ DEMO DATA — это примеры заданий, а не подтверждённые вакансии или предложения организаций.
-      </div>
-
-    </section>
-
-
-    <!-- 7 DAY SPRINT -->
-
-    <section class="section-shell sprint-section" id="sprint">
-
-      <div class="section-heading reveal">
-        <div>
-          <div class="eyebrow">
-            <span class="eyebrow-line"></span>
-            BUILD SOMETHING REAL
-          </div>
-          <h2>Семь дней. <span class="gradient-text">Один результат.</span></h2>
-        </div>
-        <p>Пройди семь шагов и преврати интерес в небольшой проект.</p>
-      </div>
-
-      <div class="sprint-shell">
-
-        <div class="sprint-visual reveal">
-
-          <div class="sprint-visual-top">
-            <span>REGION X / PROJECT MODE</span>
-            <span class="sprint-live"><i></i> ACTIVE</span>
-          </div>
-
-          <div class="sprint-art">
-
-            <svg class="sprint-path-svg" viewBox="0 0 460 330" aria-hidden="true">
-              <defs>
-                <linearGradient id="sprintGradient" x1="0" y1="1" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#8b5cf6"/>
-                  <stop offset="55%" stop-color="#c084fc"/>
-                  <stop offset="100%" stop-color="#f0abfc"/>
-                </linearGradient>
-              </defs>
-
-              <path class="sprint-path-base" d="M30 270 C95 245 95 170 165 180 S240 245 295 155 S365 110 425 35"/>
-              <path class="sprint-path-glow" d="M30 270 C95 245 95 170 165 180 S240 245 295 155 S365 110 425 35"/>
-
-              <circle class="sprint-node" cx="30" cy="270" r="7"/>
-              <circle class="sprint-node" cx="165" cy="180" r="7"/>
-              <circle class="sprint-node" cx="295" cy="155" r="7"/>
-              <circle class="sprint-node" cx="425" cy="35" r="7"/>
-              <circle class="sprint-node-ring" cx="425" cy="35" r="15"/>
-            </svg>
-
-            <div class="sprint-orbit sprint-orbit-one"></div>
-            <div class="sprint-orbit sprint-orbit-two"></div>
-
-            <div class="sprint-core">
-              <span>YOUR NEXT</span>
-              <strong>7</strong>
-              <small>DAY SPRINT</small>
-            </div>
-
-            <div class="sprint-floating sprint-float-one">01 / DISCOVER</div>
-            <div class="sprint-floating sprint-float-two">04 / CREATE</div>
-            <div class="sprint-floating sprint-float-three">07 / PRESENT</div>
-
-          </div>
-
-          <div class="sprint-context">
-            <div>
-              <span>YOUR CITY</span>
-              <strong id="sprintCityLabel">Семей</strong>
-            </div>
-            <div>
-              <span>YOUR DIRECTION</span>
-              <strong id="sprintInterestLabel">IT & DIGITAL</strong>
-            </div>
-          </div>
-
-        </div>
-
-
-        <div class="sprint-workspace reveal delay-1">
-
-          <div class="sprint-workspace-top">
-            <div>
-              <span class="sprint-kicker">YOUR PERSONAL ACTION PLAN</span>
-              <h3>Твой план на 7 дней.</h3>
-            </div>
-            <div class="sprint-counter" id="sprintProgressText">0 / 7</div>
-          </div>
-
-          <div class="sprint-progress-info">
-            <span>ОБЩИЙ ПРОГРЕСС</span>
-            <span id="sprintPercent">0%</span>
-          </div>
-
-          <div
-            class="sprint-progress-track"
-            id="sprintProgressTrack"
-            role="progressbar"
-            aria-valuemin="0"
-            aria-valuemax="7"
-            aria-valuenow="0"
-          >
-            <span id="sprintProgressFill"></span>
-          </div>
-
-          <div class="sprint-task-list" id="sprintTasks"></div>
-
-          <div class="sprint-actions">
-            <button class="button button-primary" id="sprintStart">
-              К заданиям <span>↗</span>
-            </button>
-            <button class="sprint-reset" id="sprintReset">
-              Сбросить маршрут ↻
-            </button>
-          </div>
-
-          <p class="sprint-footnote">
-            ◈ Прогресс сохраняется на этом устройстве.
-          </p>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- MAP -->
-
-    <section class="map-section section-shell" id="map-section">
-
-      <div class="section-heading reveal">
-        <div>
-          <div class="eyebrow">
-            <span class="eyebrow-line"></span>
-            EXPLORE YOUR CITY
-          </div>
-          <h2>Возможности <span class="gradient-text">рядом.</span></h2>
-        </div>
-        <p>Выбери город и посмотри его расположение на карте.</p>
-      </div>
-
-      <div class="map-layout reveal">
-
-        <aside class="map-sidebar">
-
-          <div class="map-sidebar-top">
-            <span class="map-label">REGION RADAR</span>
-            <span class="map-live"><i></i> MAP ACTIVE</span>
-          </div>
-
-          <h3>Твой город.<br><span class="gradient-text">Твоя точка.</span></h3>
-
-          <p class="map-desc">
-            Изучай регион и открывай его потенциал.
-          </p>
-
-          <label class="field-group map-select">
-            <span>ВЫБЕРИ ГОРОД</span>
-            <select id="mapCitySelect"></select>
-          </label>
-
-          <div class="city-info">
-            <span class="city-info-label">SELECTED LOCATION</span>
-            <strong id="cityName">Семей</strong>
-            <small id="cityRegion">Абайская область · Казахстан</small>
-            <div class="city-coords" id="cityCoords">50.4111° N 80.2275° E</div>
-          </div>
-
-          <div class="map-legend">
-            <span><i class="legend-dot city-dot"></i> Центр города</span>
-            <span><i class="legend-dot opportunity-dot"></i> Организации — в разработке</span>
-          </div>
-
-          <a
-            class="button button-map"
-            id="open2gisLink"
-            href="https://2gis.kz/"
-            target="_blank"
-            rel="noopener"
-          >
-            Открыть в 2ГИС <span>↗</span>
-          </a>
-
-          <small class="map-provider" id="mapProvider">
-            Карта: OpenStreetMap · Leaflet
-          </small>
-
-        </aside>
-
-        <div class="map-frame">
-          <div class="map-frame-top">
-            <span>LIVE CITY VIEW / KAZAKHSTAN</span>
-            <span>DRAG · ZOOM · EXPLORE</span>
-          </div>
-
-          <div id="mapCanvas" role="application" aria-label="Интерактивная карта города"></div>
-
-          <div class="map-overlay-tag">
-            <span class="map-pulse"></span>
-            <span id="mapOverlayCity">SEMEY / KZ</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- QUESTS -->
-
-    <section class="section-shell quests-section" id="quests">
-
-      <div class="section-heading reveal">
-        <div>
-          <div class="eyebrow">
-            <span class="eyebrow-line"></span>
-            LEARN BY DOING
-          </div>
-          <h2>Попробуй <span class="gradient-text">себя.</span></h2>
-        </div>
-        <p>Выбери небольшое практическое задание.</p>
-      </div>
-
-      <div class="quest-grid">
-
-        <article class="quest-card quest-purple reveal">
-          <div class="quest-number">QUEST / 01</div>
-          <div class="quest-symbol">⌘</div>
-          <h3>Digital<br>Explorer</h3>
-          <p>Найди проблему города и придумай цифровое решение.</p>
-          <div class="quest-meta">
-            <span>30–45 MIN</span>
-            <span>+ 30 XP</span>
-          </div>
-          <button class="quest-button" data-quest="IT">
-            Начать <span>↗</span>
-          </button>
-        </article>
-
-        <article class="quest-card quest-lime reveal delay-1">
-          <div class="quest-number">QUEST / 02</div>
-          <div class="quest-symbol">↗</div>
-          <h3>Local<br>Entrepreneur</h3>
-          <p>Найди локальную потребность и предложи полезный сервис.</p>
-          <div class="quest-meta">
-            <span>20–40 MIN</span>
-            <span>+ 25 XP</span>
-          </div>
-          <button class="quest-button" data-quest="business">
-            Начать <span>↗</span>
-          </button>
-        </article>
-
-        <article class="quest-card quest-pink reveal delay-2">
-          <div class="quest-number">QUEST / 03</div>
-          <div class="quest-symbol">⌁</div>
-          <h3>Future<br>Engineer</h3>
-          <p>Набросай концепцию устройства для реальной задачи.</p>
-          <div class="quest-meta">
-            <span>40–60 MIN</span>
-            <span>+ 35 XP</span>
-          </div>
-          <button class="quest-button" data-quest="engineering">
-            Начать <span>↗</span>
-          </button>
-        </article>
-
-      </div>
-    </section>
-
-
-    <!-- SIMULATOR -->
-
-    <section class="section-shell simulator-section" id="simulator">
-
-      <div class="simulator-card">
-
-        <div class="simulator-copy">
-
-          <div class="eyebrow">
-            <span class="eyebrow-line"></span>
-            FUTURE CITY SIMULATOR
-          </div>
-
-          <h2>А что, если<br><span class="gradient-text">начать здесь?</span></h2>
-
-          <p>
-            Выбери направление и получи примерный маршрут первых шагов.
-          </p>
-
-          <label class="field-group simulator-select">
-            <span>ТВОЁ НАПРАВЛЕНИЕ</span>
-            <select id="careerSelect">
-              <option value="IT">IT & Digital</option>
-              <option value="business">Business & Entrepreneurship</option>
-              <option value="engineering">Engineering</option>
-              <option value="design">Design & Media</option>
-              <option value="science">Science & Research</option>
-            </select>
-          </label>
-
-          <button class="button button-primary" id="simulateBtn">
-            Построить маршрут <span>↗</span>
-          </button>
-
-        </div>
-
-        <div class="route-panel">
-
-          <div class="route-panel-top">
-            <span>YOUR NEXT STEPS</span>
-            <span class="route-badge">PERSONAL ROUTE</span>
-          </div>
-
-          <div id="routeSteps" class="route-steps">
-
-            <div class="route-step">
-              <span>01</span>
-              <div>
-                <b>Выбери интерес</b>
-                <small>Начальная точка</small>
-              </div>
-            </div>
-
-            <div class="route-step">
-              <span>02</span>
-              <div>
-                <b>Попробуй на практике</b>
-                <small>Первый мини-проект</small>
-              </div>
-            </div>
-
-            <div class="route-step">
-              <span>03</span>
-              <div>
-                <b>Найди обратную связь</b>
-                <small>Следующий шаг</small>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="route-footer">
-            <span>ROUTE STATUS</span>
-            <strong>READY TO EXPLORE ↗</strong>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- SKILL PASSPORT -->
-
-    <section class="section-shell passport-section" id="passport">
-
-      <div class="section-heading reveal">
-        <div>
-          <div class="eyebrow">
-            <span class="eyebrow-line"></span>
-            YOUR PROGRESS
-          </div>
-          <h2>Твой Skill <span class="gradient-text">Passport.</span></h2>
-        </div>
-        <p>Собирай навыки и отмечай свой прогресс.</p>
-      </div>
-
-      <div class="passport-layout reveal">
-
-        <div class="passport-score">
-
-          <div class="score-ring" id="scoreRing">
-            <div>
-              <strong id="skillCount">0</strong>
-              <small>SKILLS</small>
-            </div>
-          </div>
-
-          <span class="score-caption">
-            YOUR GROWTH<br>IN PROGRESS
-          </span>
-
-        </div>
-
-        <div class="passport-content">
-
-          <div class="passport-top">
-            <div>
-              <span class="passport-label">SKILL COLLECTION</span>
-              <h3>Что ты уже умеешь?</h3>
-            </div>
-            <span class="local-save">● LOCAL SAVE</span>
-          </div>
-
-          <div class="skill-list" id="skillList"></div>
-
-          <form class="add-skill-form" id="addSkillForm">
-            <input
-              id="skillInput"
-              type="text"
-              maxlength="40"
-              placeholder="Добавить навык..."
-              aria-label="Новый навык"
-            >
-            <button type="submit" aria-label="Добавить навык">＋</button>
-          </form>
-
-          <p class="local-note">
-            Навыки хранятся локально в браузере.
-          </p>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- REVERSE OPPORTUNITY -->
-
-    <section class="section-shell reverse-section" id="reverse">
-
-      <div class="reverse-card">
-
-        <div class="reverse-art">
-          <div class="reverse-orbit"></div>
-          <div class="reverse-core">R<span>X</span></div>
-          <div class="reverse-node node-a">IDEA</div>
-          <div class="reverse-node node-b">TALENT</div>
-          <div class="reverse-node node-c">ACTION</div>
-        </div>
-
-        <div class="reverse-copy">
-
-          <div class="eyebrow">
-            <span class="eyebrow-line"></span>
-            REVERSE OPPORTUNITY
-          </div>
-
-          <h2>Пусть возможности<br><span class="gradient-text">найдут тебя.</span></h2>
-
-          <p>
-            В будущем организации смогут публиковать реальные задачи,
-            а участники — находить проекты и предлагать свои идеи.
-            Сейчас форма работает в демонстрационном режиме.
-          </p>
-
-          <button class="button button-primary" id="openRequestBtn">
-            Оставить демо-заявку <span>↗</span>
-          </button>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-
-  <!-- FOOTER -->
-
-  <footer class="footer section-shell">
-
-    <a class="brand" href="#home">
-      <span class="brand-mark">R<span>X</span></span>
-      <span class="brand-name">
-        REGION<span> X</span>
-        <small>LOCAL POTENTIAL NETWORK</small>
-      </span>
-    </a>
-
-    <p>Большие перемены начинаются<br>с возможностей рядом.</p>
-
-    <div class="footer-right">
-      <span>REGION X · 2026</span>
-      <a href="#home">BACK TO TOP ↑</a>
+  </div>
+
+  <div class="hero-art">
+    <div class="orbit"></div>
+    <div class="orbit two"></div>
+    <div class="orbit three"></div>
+    <div class="core">
+      <div><small>REGION</small><strong>X</strong><small>POTENTIAL FOUND</small></div>
     </div>
+    <div class="float-card one glass">✦ Новая возможность<br><small>Твой следующий шаг</small></div>
+    <div class="float-card two glass">◈ Новый навык<br><small>Открой свой потенциал</small></div>
+  </div>
+</header>
 
-  </footer>
+<main>
 
+<section class="section reveal" id="start">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">01 / PERSONAL START</div>
+      <h2>С чего начнём?</h2>
+      <p>Выбери город и интерес — мы подберём идеи для тебя.</p>
+    </div>
+  </div>
 
-  <!-- REQUEST DIALOG -->
+  <div class="start-panel glass">
+    <div class="field">
+      <label>ТВОЙ ГОРОД</label>
+      <select id="region">
+        <option value="Кокшетау">Кокшетау</option>
+        <option value="Семей">Семей</option>
+        <option value="Тараз">Тараз</option>
+        <option value="Туркестан">Туркестан</option>
+        <option value="Павлодар">Павлодар</option>
+        <option value="Уральск">Уральск</option>
+        <option value="Костанай">Костанай</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>ТВОЙ ИНТЕРЕС</label>
+      <select id="interest">
+        <option value="IT">IT и технологии</option>
+        <option value="business">Бизнес</option>
+        <option value="design">Дизайн</option>
+        <option value="science">Наука</option>
+        <option value="engineering">Инженерия</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>ТВОЙ ВОЗРАСТ</label>
+      <select id="age">
+        <option value="14">14–15 лет</option>
+        <option value="16">16–17 лет</option>
+        <option value="18">18+ лет</option>
+      </select>
+    </div>
+    <button class="primary" id="findBtn">Подобрать мой путь ↗</button>
+  </div>
+</section>
 
-  <dialog id="requestDialog" class="request-dialog">
+<section class="section reveal" id="opportunities">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">02 / DISCOVER</div>
+      <h2>Твои возможности</h2>
+      <p id="resultCaption">Идеи для твоего следующего шага.</p>
+    </div>
+  </div>
+  <div class="results" id="results"></div>
+</section>
 
-    <form id="requestForm">
+<section class="section reveal" id="map">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">03 / EXPLORE YOUR REGION</div>
+      <h2>Открой свой регион</h2>
+      <p>Выбери город, чтобы посмотреть его карточку.</p>
+    </div>
+  </div>
 
-      <div class="dialog-top">
-        <span>REVERSE OPPORTUNITY / DEMO</span>
-        <button type="button" id="closeDialog" aria-label="Закрыть">×</button>
+  <div class="map-panel glass">
+    <div class="map-visual">
+      <button class="map-point p1" data-city="Кокшетау" aria-label="Кокшетау"></button>
+      <button class="map-point p2" data-city="Семей" aria-label="Семей"></button>
+      <button class="map-point p3" data-city="Тараз" aria-label="Тараз"></button>
+      <button class="map-point p4" data-city="Павлодар" aria-label="Павлодар"></button>
+    </div>
+    <div class="map-info">
+      <div class="eyebrow">REGION SELECTED</div>
+      <h3 id="mapCity">Кокшетау</h3>
+      <p id="mapDescription">Исследуй локальные направления, развивай навыки и находи новые способы проявить себя в своём городе.</p>
+      <div class="city-list">
+        <button class="city active" data-city="Кокшетау">Кокшетау</button>
+        <button class="city" data-city="Семей">Семей</button>
+        <button class="city" data-city="Тараз">Тараз</button>
+        <button class="city" data-city="Павлодар">Павлодар</button>
       </div>
+      <p style="margin-top:15px;font-size:10px">* Схематичная карта для демонстрации, не навигационная карта.</p>
+    </div>
+  </div>
+</section>
 
-      <h3>Сделай первый<br><span class="gradient-text">шаг.</span></h3>
+<section class="section reveal" id="quests">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">04 / TRY SOMETHING NEW</div>
+      <h2>Попробуй себя</h2>
+      <p>Маленькие задания, которые помогают открыть новые навыки.</p>
+    </div>
+  </div>
+  <div class="quest-grid">
+    <div class="quest glass">
+      <div class="symbol">✳</div>
+      <h3>Digital Quest</h3>
+      <p>Придумай цифровое решение для проблемы своего города.</p>
+    </div>
+    <div class="quest glass">
+      <div class="symbol">◇</div>
+      <h3>Business Quest</h3>
+      <p>Найди локальную проблему и предложи идею небольшого бизнеса.</p>
+    </div>
+    <div class="quest glass">
+      <div class="symbol">⌘</div>
+      <h3>Creative Quest</h3>
+      <p>Создай концепцию проекта, который сделает город интереснее.</p>
+    </div>
+  </div>
+</section>
 
-      <p>
-        Это демонстрационная заявка.
-        Не указывай личные контакты или чувствительные данные.
-      </p>
+<section class="section reveal" id="passport">
+  <div class="passport glass">
+    <div>
+      <div class="eyebrow">05 / YOUR SKILL PASSPORT</div>
+      <h2>Твой профиль навыков</h2>
+      <p>Сохраняй интересы и отмечай направления, которые хочешь развивать.</p>
+      <div class="skill-list" id="skillList">
+        <span class="skill">Исследователь</span>
+        <span class="skill">Будущий создатель</span>
+      </div>
+    </div>
+    <button class="primary" id="addSkill">Добавить навык +</button>
+  </div>
+</section>
 
-      <label class="field-group">
-        <span>ИМЯ ИЛИ ПСЕВДОНИМ</span>
-        <input id="contactName" type="text" maxlength="30" placeholder="Например, Alex" required>
-      </label>
+</main>
 
-      <label class="field-group">
-        <span>ЧЕМ ХОЧЕШЬ ЗАНЯТЬСЯ?</span>
-        <select id="requestType">
-          <option>Хочу попробовать локальный проект</option>
-          <option>Ищу обратную связь</option>
-          <option>Хочу предложить свою идею</option>
-        </select>
-      </label>
+<footer>
+  <strong>REGION X © 2026</strong>
+  <span>Local potential network · Made for local futures</span>
+</footer>
 
-      <label class="field-group">
-        <span>СООБЩЕНИЕ</span>
-        <textarea id="requestMessage" maxlength="240" rows="3" placeholder="Коротко опиши свою идею..."></textarea>
-      </label>
+<div class="toast" id="toast"></div>
 
-      <button class="button button-primary dialog-submit" type="submit">
-        Сохранить демо-заявку <span>↗</span>
-      </button>
+<script>
+const opportunities = [
+  {title:"Создай свой первый сайт",type:"IT",description:"Попробуй разработать небольшую страницу для местного проекта.",detail:"Digital · Практика"},
+  {title:"Исследуй городские данные",type:"IT",description:"Найди интересную проблему города и представь её в виде данных.",detail:"Data · Исследование"},
+  {title:"Запусти бизнес-идею",type:"business",description:"Придумай продукт или услугу, которая может быть полезна жителям.",detail:"Business · Идея"},
+  {title:"Создай визуальную айдентику",type:"design",description:"Разработай концепцию оформления для локального пространства.",detail:"Design · Творчество"},
+  {title:"Научное исследование",type:"science",description:"Сформулируй вопрос и придумай небольшой исследовательский проект.",detail:"Science · Проект"},
+  {title:"Инженерное решение",type:"engineering",description:"Предложи способ улучшить повседневную жизнь с помощью технологий.",detail:"Engineering · Практика"}
+];
 
-    </form>
+const results = document.getElementById("results");
+const region = document.getElementById("region");
+const interest = document.getElementById("interest");
+const age = document.getElementById("age");
 
-  </dialog>
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 2600);
+}
 
+function renderOpportunities() {
+  const selected = interest.value;
+  const city = region.value;
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  const sorted = [
+    ...opportunities.filter(item => item.type === selected),
+    ...opportunities.filter(item => item.type !== selected)
+  ];
 
+  results.innerHTML = sorted.slice(0,3).map((item,index) => `
+    <article class="opportunity glass">
+      <span class="tag">${index === 0 ? "BEST MATCH" : item.type.toUpperCase()}</span>
+      <h3>${item.title}</h3>
+      <p>${item.description}</p>
+      <div class="details">${city} · ${item.detail}</div>
+      <button onclick="saveOpportunity('${item.title.replace(/'/g,"")}')">Сохранить возможность ↗</button>
+    </article>
+  `).join("");
 
-  <!-- SCRIPTS -->
+  document.getElementById("resultCaption").textContent =
+    "Подборка для города " + city + ". Выбери идею и начни исследовать.";
+}
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="app.js"></script>
+function saveOpportunity(title) {
+  let saved = JSON.parse(localStorage.getItem("regionXSaved") || "[]");
+  if (!saved.includes(title)) saved.push(title);
+  localStorage.setItem("regionXSaved", JSON.stringify(saved));
+  showToast("Возможность сохранена в твоём профиле!");
+}
+
+document.getElementById("findBtn").addEventListener("click", () => {
+  renderOpportunities();
+  document.getElementById("opportunities").scrollIntoView({behavior:"smooth"});
+  showToast("Твой маршрут готов!");
+});
+
+function selectCity(city) {
+  region.value = city;
+  document.getElementById("mapCity").textContent = city;
+  document.getElementById("mapDescription").textContent =
+    "Ты выбрал(а) " + city + ". Исследуй направления, развивай навыки и ищи возможности в своём регионе.";
+  document.querySelectorAll(".city").forEach(button => {
+    button.classList.toggle("active", button.dataset.city === city);
+  });
+  renderOpportunities();
+}
+
+document.querySelectorAll("[data-city]").forEach(button => {
+  button.addEventListener("click", () => selectCity(button.dataset.city));
+});
+
+document.getElementById("addSkill").addEventListener("click", () => {
+  const skill = prompt("Какой навык ты хочешь развивать?");
+  if (!skill || !skill.trim()) return;
+
+  const list = document.getElementById("skillList");
+  const item = document.createElement("span");
+  item.className = "skill";
+  item.textContent = skill.trim();
+  list.appendChild(item);
+
+  let skills = JSON.parse(localStorage.getItem("regionXSkills") || "[]");
+  skills.push(skill.trim());
+  localStorage.setItem("regionXSkills", JSON.stringify(skills));
+  showToast("Навык добавлен!");
+});
+
+function loadSkills() {
+  const skills = JSON.parse(localStorage.getItem("regionXSkills") || "[]");
+  skills.forEach(skill => {
+    const item = document.createElement("span");
+    item.className = "skill";
+    item.textContent = skill;
+    document.getElementById("skillList").appendChild(item);
+  });
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+loadSkills();
+renderOpportunities();
+</script>
 
 </body>
 </html>
