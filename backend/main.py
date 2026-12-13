@@ -220,6 +220,9 @@ def chat(data: ChatRequest):
     return {
         "answer": ask_ai(prompt)
     }
-@app.get("/favicon.ico", include_in_schema=False)
-def favicon():
-    return Response(status_code=204)
+@app.api_route("/", methods=["GET", "HEAD"])
+def home():
+    return {
+        "message": "REGION X API is running",
+        "model": MODEL
+    }
