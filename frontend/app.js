@@ -950,11 +950,30 @@ function setupEvents() {
     link.addEventListener("click", () => $(".topbar").classList.remove("menu-open"));
   });
 
-  window.addEventListener("resize", () => {
-    if (mapInstance) mapInstance.invalidateSize();
+function refreshMapSize() {
+  if (!mapInstance) return;
+
+  requestAnimationFrame(() => {
+    mapInstance.invalidateSize({
+      animate: false,
+      pan: false
+    });
   });
 }
 
+window.addEventListener("resize", refreshMapSize);
+window.addEventListener("orientationchange", () => {
+  setTimeout(refreshMapSize, 300);
+});
+
+if ("ResizeObserver" in window) {
+  const mapElement = document.querySelector(".map-frame");
+
+  if (mapElement) {
+    const mapObserver = new ResizeObserver(refreshMapSize);
+    mapObserver.observe(mapElement);
+  }
+}
 async function init() {
   fillCitySelects();
   restoreProfile();
