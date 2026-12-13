@@ -3,6 +3,7 @@ import logging
 import os
 import re
 from typing import List, Literal
+from fastapi.responses import Response
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -219,3 +220,6 @@ def chat(data: ChatRequest):
     return {
         "answer": ask_ai(prompt)
     }
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return Response(status_code=204)
