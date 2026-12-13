@@ -2889,3 +2889,9 @@ button, a, select {
     transform: none;
   }
 }
+/* FIX: make page content visible */
+.reveal {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
