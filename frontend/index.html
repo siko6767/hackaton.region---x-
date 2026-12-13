@@ -1,300 +1,160 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>REGION X — Your Future Starts Here</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#100b1e" />
+  <meta name="description" content="REGION X — находи возможности, развивай навыки и открывай потенциал своего региона." />
+  <title>REGION X — Discover your next move</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
-  <header class="header" id="header">
-    <nav class="nav glass">
-      <a href="#home" class="logo">REGION <span>X</span></a>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
 
-      <div class="nav-links">
-        <a href="#map-section">Карта</a>
-        <a href="#mentor">AI Mentor</a>
-        <a href="#opportunities">Возможности</a>
-      </div>
-
-      <a href="#mentor" class="nav-button">Найти свой путь ↗</a>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="REGION X home">
+      <span class="brand-mark">R<span>X</span></span>
+      <span class="brand-name">REGION<span> X</span><small>LOCAL POTENTIAL NETWORK</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#discover">Возможности</a>
+      <a href="#map-section">Карта</a>
+      <a href="#local-catalog">Каталог</a>
+      <a href="#quests">Квесты</a>
+      <a href="#passport">Профиль навыков</a>
     </nav>
+    <div class="top-actions">
+      <span class="live-dot"><i></i> MVP / LIVE DEMO</span>
+      <a class="top-cta" href="#profile">Начать <span>↗</span></a>
+    </div>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">☰</button>
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="hero container" id="home">
-      <div class="hero-content">
-        <div class="eyebrow">✦ LOCAL POTENTIAL NETWORK</div>
-
-        <h1>
-          Твой город.<br>
-          <span>Твоё будущее.</span>
-        </h1>
-
-        <p>
-          Открывай возможности своего региона, развивай навыки
-          и создавай будущее там, где хочешь.
-        </p>
-
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR REGION. YOUR NEXT MOVE.</div>
+        <h1>Твой регион.<br /><span class="gradient-text">Твои возможности.</span></h1>
+        <p class="hero-lead">Открывай локальные возможности, пробуй себя в реальных задачах и собирай собственную траекторию будущего.</p>
         <div class="hero-buttons">
-          <a href="#mentor" class="button primary">Начать с AI Mentor ↗</a>
-          <a href="#map-section" class="button secondary">Исследовать карту</a>
+          <a class="button button-primary" href="#profile">Найти свой маршрут <span>↗</span></a>
+          <a class="button button-ghost" href="#map-section"><span class="play-icon">⌖</span> Исследовать карту</a>
         </div>
-
-        <div class="hero-note">
-          ✧ Твой потенциал не зависит от города
+        <div class="hero-proof">
+          <div class="proof-avatars"><span>R</span><span>X</span><span>+</span></div>
+          <div><strong>Начни с малого</strong><small>Один навык может открыть новый путь</small></div>
         </div>
       </div>
-
-      <div class="hero-visual">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="orbit-center">X</div>
-        <div class="floating-card card-one glass">✦ Discover your potential</div>
-        <div class="floating-card card-two glass">Kazakhstan · 2026</div>
+      <div class="hero-art reveal delay-1" aria-label="Декоративная визуализация сети возможностей">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="hero-core"><span class="core-small">REGION</span><strong>X</strong><span class="core-line"></span><span class="core-caption">POTENTIAL<br />DETECTED</span></div>
+        <div class="float-card float-card-one"><span class="float-icon violet">✦</span><div><b>New path found</b><small>Local opportunity</small></div><span class="float-arrow">↗</span></div>
+        <div class="float-card float-card-two"><span class="float-icon lime">◈</span><div><b>Skill unlocked</b><small>Creative thinking</small></div></div>
+        <div class="float-card float-card-three"><span class="float-icon pink">◎</span><div><b>Potential radar</b><small>Ready to explore</small></div></div>
+        <div class="art-coordinate coordinate-one">50°24' N / 80°14' E</div>
+        <div class="art-coordinate coordinate-two">KZ / 01</div>
       </div>
+      <div class="hero-bottomline"><span>01 / DISCOVER</span><span>SCROLL TO EXPLORE ↓</span><span>MADE FOR LOCAL FUTURES</span></div>
     </section>
 
-    <!-- MAP -->
-    <section class="section container" id="map-section">
-      <div class="section-heading">
-        <div class="eyebrow">01 / EXPLORE</div>
-        <h2>Открой свою страну.</h2>
-        <p>Исследуй города и области Казахстана.</p>
+    <section class="section-shell profile-section" id="profile">
+      <div class="section-heading reveal">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> PERSONAL START</div><h2>С чего начинается <span class="gradient-text">твой маршрут?</span></h2></div>
+        <p>Настрой профиль — REGION X подберёт направления по интересам, времени и городу.</p>
       </div>
-
-      <div class="map-container glass">
-        <div class="map-controls">
-          <select id="regionFilter">
-            <option value="all">Все области</option>
-          </select>
-
-          <input id="citySearch" type="search" placeholder="Найти город...">
-
-          <button class="button primary" id="showAll">Весь Казахстан</button>
+      <div class="profile-panel reveal">
+        <div class="panel-topline"><span>01 — YOUR PROFILE</span><span class="panel-status"><i></i> LOCAL MATCH ENGINE</span></div>
+        <div class="profile-grid">
+          <label class="field-group"><span>ТВОЙ ГОРОД</span><select id="regionSelect"><option value="Кокшетау">Кокшетау</option><option value="Актобе">Актобе</option><option value="Конаев">Конаев</option><option value="Атырау">Атырау</option><option value="Усть-Каменогорск">Усть-Каменогорск</option><option value="Семей">Семей</option><option value="Талдыкорган">Талдыкорган</option><option value="Уральск">Уральск</option><option value="Тараз">Тараз</option><option value="Караганда">Караганда</option><option value="Костанай">Костанай</option><option value="Кызылорда">Кызылорда</option><option value="Актау">Актау</option><option value="Павлодар">Павлодар</option><option value="Петропавловск">Петропавловск</option><option value="Туркестан">Туркестан</option><option value="Жезказган">Жезказган</option></select></label>
+          <label class="field-group"><span>ВОЗРАСТ</span><select id="ageSelect"><option value="14">14–15 лет</option><option value="16" selected>16–17 лет</option><option value="18">18–20 лет</option><option value="21">21+ лет</option></select></label>
+          <label class="field-group"><span>СКОЛЬКО ВРЕМЕНИ ЕСТЬ?</span><select id="timeSelect"><option value="2">1–3 часа в неделю</option><option value="5" selected>4–6 часов в неделю</option><option value="8">7+ часов в неделю</option></select></label>
         </div>
-
-        <div class="map-layout">
-          <div id="map"></div>
-
-          <aside class="map-sidebar">
-            <div class="eyebrow">REGION EXPLORER</div>
-            <h3 id="selectedCity">Казахстан</h3>
-            <p id="selectedDescription">
-              Выбери город на карте.
-            </p>
-            <div id="cityList" class="city-list"></div>
-          </aside>
-        </div>
-
-        <div class="map-stats">
-          <div><strong>17</strong><span>областей</span></div>
-          <div><strong>3</strong><span>города респ. значения</span></div>
-          <div><strong id="cityCount">0</strong><span>городов</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- AI CAREER MENTOR -->
-    <section class="section container" id="mentor">
-      <div class="section-heading">
-        <div class="eyebrow">02 / YOUR AI CAREER MENTOR</div>
-        <h2>Найди своё направление.</h2>
-        <p>Расскажи о своих интересах и получи персональный маршрут развития.</p>
-      </div>
-
-      <div class="mentor-layout">
-        <div class="mentor-form glass">
-          <div class="status">● AI MENTOR ACTIVE</div>
-
-          <label for="mentorCity">Твой город</label>
-          <select id="mentorCity"></select>
-
-          <label for="mentorInterest">Что тебе интересно?</label>
-          <select id="mentorInterest">
-            <option>IT и технологии</option>
-            <option>Бизнес и предпринимательство</option>
-            <option>Дизайн и творчество</option>
-            <option>Наука и исследования</option>
-            <option>Инженерия и робототехника</option>
-            <option>Медиа и коммуникации</option>
-            <option>Право и общество</option>
-          </select>
-
-          <label for="mentorAbout">Расскажи о себе</label>
-          <textarea id="mentorAbout" maxlength="700"
-            placeholder="Например: люблю математику, интересуюсь программированием..."></textarea>
-
-          <button class="button primary full" id="buildRoute">
-            Создать мой маршрут ↗
-          </button>
-
-          <small>
-            Не указывай личные данные: адрес, телефон или название школы.
-          </small>
-        </div>
-
-        <div class="mentor-result glass" id="mentorResult">
-          <div class="eyebrow">YOUR PERSONAL ROUTE</div>
-          <h3>Твой потенциал — больше, чем кажется.</h3>
-          <p>
-            Заполни информацию слева. AI Mentor поможет подобрать
-            направления, навыки и первый шаг.
-          </p>
-          <div class="result-decoration">✧</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- AI CHAT -->
-    <section class="section container" id="chat-section">
-      <div class="section-heading">
-        <div class="eyebrow">03 / ASK YOUR AI</div>
-        <h2>Поговори с AI Mentor.</h2>
-        <p>Задавай вопросы о профессиях, проектах и развитии в своём регионе.</p>
-      </div>
-
-      <div class="chat glass">
-        <div class="chat-header">
-          <div class="avatar">X</div>
-          <div>
-            <strong>REGION X Mentor</strong>
-            <small>● AI assistant</small>
-          </div>
-          <button id="clearChat" class="clear-chat">Очистить ↻</button>
-        </div>
-
-        <div class="chat-messages" id="chatMessages">
-          <div class="message assistant">
-            <div class="bubble">
-              Привет! Я помогу тебе найти подходящее направление,
-              придумать проект и определить следующие шаги.
-              О чём хочешь поговорить?
-            </div>
+        <div class="interest-area"><div class="interest-label"><span>ЧТО ТЕБЕ ИНТЕРЕСНО?</span><small>Выбери до 3 направлений</small></div>
+          <div class="interest-chips" id="interestChips">
+            <button class="interest-chip active" data-interest="IT">⌘ IT & DIGITAL</button>
+            <button class="interest-chip" data-interest="business">↗ BUSINESS</button>
+            <button class="interest-chip" data-interest="engineering">⌁ ENGINEERING</button>
+            <button class="interest-chip" data-interest="design">✳ DESIGN</button>
+            <button class="interest-chip" data-interest="science">⚛ SCIENCE</button>
+            <button class="interest-chip" data-interest="media">◉ MEDIA</button>
           </div>
         </div>
-
-        <div class="suggestions">
-          <button class="suggestion">Какие профессии мне подойдут?</button>
-          <button class="suggestion">Какой проект я могу создать?</button>
-          <button class="suggestion">Как развиваться в моём городе?</button>
-        </div>
-
-        <form id="chatForm" class="chat-input">
-          <input id="chatInput" maxlength="1200"
-            placeholder="Напиши свой вопрос..." required>
-          <button type="submit">➤</button>
-        </form>
-
-        <small class="chat-disclaimer">
-          AI может ошибаться. Проверяй актуальность возможностей и информации.
-        </small>
+        <div class="profile-footer"><span class="privacy-note">◈ Профиль сохраняется только в этом браузере.</span><button class="button button-primary" id="matchBtn">Подобрать возможности <span>↗</span></button></div>
       </div>
     </section>
 
-    <!-- OPPORTUNITIES -->
-    <section class="section container" id="opportunities">
-      <div class="section-heading">
-        <div class="eyebrow">04 / DISCOVER</div>
-        <h2>Открой новые возможности.</h2>
-        <p>Выбери направление, которое хочешь исследовать.</p>
-      </div>
+    <section class="section-shell opportunities-section" id="discover">
+      <div class="section-heading reveal"><div><div class="eyebrow"><span class="eyebrow-line"></span> MATCHED FOR YOU</div><h2>Точки твоего <span class="gradient-text">роста.</span></h2></div><p>Подборка меняется вместе с твоим профилем. Демонстрационные карточки — примеры форматов, а не подтверждённые вакансии.</p></div>
+      <div class="opportunity-toolbar reveal"><div class="result-count"><strong id="resultCount">06</strong><span>ВАРИАНТОВ НАЙДЕНО</span></div><div class="filter-tabs" id="filterTabs"><button class="filter-tab active" data-filter="all">Все</button><button class="filter-tab" data-filter="IT">IT</button><button class="filter-tab" data-filter="business">Бизнес</button><button class="filter-tab" data-filter="engineering">Инженерия</button><button class="filter-tab" data-filter="design">Дизайн</button></div></div>
+      <div class="opportunity-grid" id="opportunityGrid" aria-live="polite"></div>
+      <div class="demo-disclaimer">ⓘ DEMO DATA — примеры возможностей для демонстрации интерфейса. Перед реальным запуском замените их подтверждёнными предложениями организаций.</div>
+    </section>
 
-      <div class="opportunity-grid">
-        <article class="op-card glass">
-          <div class="op-icon">⌘</div>
-          <span>TECHNOLOGY</span>
-          <h3>Digital Start</h3>
-          <p>Программирование, данные и цифровые решения.</p>
-          <button data-interest="IT и технологии">Исследовать ↗</button>
-        </article>
-
-        <article class="op-card glass">
-          <div class="op-icon">◇</div>
-          <span>BUSINESS</span>
-          <h3>Business Lab</h3>
-          <p>Предпринимательство и развитие идей.</p>
-          <button data-interest="Бизнес и предпринимательство">Исследовать ↗</button>
-        </article>
-
-        <article class="op-card glass">
-          <div class="op-icon">✳</div>
-          <span>CREATIVITY</span>
-          <h3>Creative Space</h3>
-          <p>Дизайн, творчество и визуальные проекты.</p>
-          <button data-interest="Дизайн и творчество">Исследовать ↗</button>
-        </article>
-
-        <article class="op-card glass">
-          <div class="op-icon">⌬</div>
-          <span>ENGINEERING</span>
-          <h3>Future Makers</h3>
-          <p>Инженерия, робототехника и прототипирование.</p>
-          <button data-interest="Инженерия и робототехника">Исследовать ↗</button>
-        </article>
-
-        <article class="op-card glass">
-          <div class="op-icon">◎</div>
-          <span>SCIENCE</span>
-          <h3>Research Club</h3>
-          <p>Исследования и научные проекты.</p>
-          <button data-interest="Наука и исследования">Исследовать ↗</button>
-        </article>
-
-        <article class="op-card glass">
-          <div class="op-icon">✦</div>
-          <span>COMMUNITY</span>
-          <h3>Local Impact</h3>
-          <p>Волонтёрство и полезные инициативы.</p>
-          <button data-interest="Медиа и коммуникации">Исследовать ↗</button>
-        </article>
+    <section class="map-section section-shell" id="map-section">
+      <div class="section-heading reveal"><div><div class="eyebrow"><span class="eyebrow-line"></span> EXPLORE YOUR CITY</div><h2>Потенциал <span class="gradient-text">рядом.</span></h2></div><p>Выбирай город и изучай его на интерактивной карте. Маркер показывает центр города; реальные организации добавляются после проверки данных.</p></div>
+      <div class="map-layout reveal">
+        <aside class="map-sidebar">
+          <div class="map-sidebar-top"><span class="map-label">REGION RADAR</span><span class="map-live"><i></i> MAP ACTIVE</span></div>
+          <h3>Исследуй<br /><span class="gradient-text">свой город.</span></h3>
+          <p class="map-desc">Локальные точки роста начинаются с места, в котором ты живёшь.</p>
+          <label class="field-group map-select"><span>ВЫБЕРИ ГОРОД</span><select id="mapCitySelect"><option value="Кокшетау">Кокшетау</option><option value="Актобе">Актобе</option><option value="Конаев">Конаев</option><option value="Атырау">Атырау</option><option value="Усть-Каменогорск">Усть-Каменогорск</option><option value="Семей">Семей</option><option value="Талдыкорган">Талдыкорган</option><option value="Уральск">Уральск</option><option value="Тараз">Тараз</option><option value="Караганда">Караганда</option><option value="Костанай">Костанай</option><option value="Кызылорда">Кызылорда</option><option value="Актау">Актау</option><option value="Павлодар">Павлодар</option><option value="Петропавловск">Петропавловск</option><option value="Туркестан">Туркестан</option><option value="Жезказган">Жезказган</option></select></label>
+          <div class="city-info"><span class="city-info-label">SELECTED LOCATION</span><strong id="cityName">Семей</strong><small id="cityRegion">Абайская область · Казахстан</small><div class="city-coords" id="cityCoords">50.4111° N&nbsp; 80.2275° E</div></div>
+          <div class="map-legend"><span><i class="legend-dot city-dot"></i> Центр города</span><span><i class="legend-dot opportunity-dot"></i> Возможности (будут добавлены)</span></div>
+          <a class="button button-map" id="open2gisLink" href="https://2gis.kz/" target="_blank" rel="noopener">Открыть в 2ГИС <span>↗</span></a>
+          <small class="map-provider" id="mapProvider">Карта: OpenStreetMap · Leaflet</small>
+        </aside>
+        <div class="map-frame"><div class="map-frame-top"><span>LIVE CITY VIEW / KAZAKHSTAN</span><span>DRAG · ZOOM · EXPLORE</span></div><div id="mapCanvas" role="application" aria-label="Интерактивная карта выбранного города"></div><div class="map-overlay-tag"><span class="map-pulse"></span><span id="mapOverlayCity">SEMEY / KZ</span></div></div>
       </div>
     </section>
 
-    <!-- SKILL PASSPORT -->
-    <section class="section container" id="passport">
-      <div class="passport glass">
-        <div>
-          <div class="eyebrow">05 / SKILL PASSPORT</div>
-          <h2>Маленькие шаги.<br><span>Большой прогресс.</span></h2>
-          <p>Сохраняй навыки и отмечай свои достижения.</p>
+    <section class="section-shell catalog-section" id="local-catalog">
+      <div class="section-heading reveal"><div><div class="eyebrow"><span class="eyebrow-line"></span> REGIONAL OPPORTUNITY DIRECTORY</div><h2>Возможности <span class="gradient-text">твоего региона.</span></h2></div><p>Университеты, местные предприятия и первые шаги для школьников в 17 областных центрах Казахстана.</p></div>
+      <div class="catalog-panel reveal">
+        <div class="catalog-controls">
+          <label class="field-group"><span>ГОРОД</span><select id="catalogCity"><option value="Кокшетау">Кокшетау</option><option value="Актобе">Актобе</option><option value="Конаев">Конаев</option><option value="Атырау">Атырау</option><option value="Усть-Каменогорск">Усть-Каменогорск</option><option value="Семей">Семей</option><option value="Талдыкорган">Талдыкорган</option><option value="Уральск">Уральск</option><option value="Тараз">Тараз</option><option value="Караганда">Караганда</option><option value="Костанай">Костанай</option><option value="Кызылорда">Кызылорда</option><option value="Актау">Актау</option><option value="Павлодар">Павлодар</option><option value="Петропавловск">Петропавловск</option><option value="Туркестан">Туркестан</option><option value="Жезказган">Жезказган</option></select></label>
+          <label class="field-group"><span>КАТЕГОРИЯ</span><select id="catalogType"><option value="all">Все категории</option><option value="university">Университеты</option><option value="enterprise">Предприятия</option><option value="teen">Возможности для школьников</option></select></label>
+          <label class="field-group catalog-search"><span>ПОИСК</span><input id="catalogSearch" type="search" placeholder="Название или направление..." /></label>
         </div>
-
-        <div class="progress-area">
-          <div class="progress-circle" id="progressCircle">
-            <strong id="progressNumber">0%</strong>
-          </div>
-          <div>
-            <strong id="progressTitle">Твой путь начинается</strong>
-            <small id="progressCaption">Добавь первый навык</small>
-          </div>
-        </div>
-
-        <div class="skill-add">
-          <input id="skillInput" maxlength="100"
-            placeholder="Добавить навык или шаг...">
-          <button id="addSkill" class="button primary">Добавить +</button>
-        </div>
-
-        <ul id="skillList" class="skill-list"></ul>
+        <div class="catalog-summary"><strong id="catalogCount">0</strong><span>НАЙДЕНО ВАРИАНТОВ</span><span class="catalog-city-tag" id="catalogCityLabel">Семей</span></div>
+        <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+        <p class="catalog-note">Важно: карточка предприятия не означает, что оно принимает несовершеннолетних на работу или экскурсии. Возраст, экскурсии, стажировки и наборы необходимо уточнять у организации. Возможности с пометкой «Идея для школьника» — самостоятельные безопасные учебные шаги, а не открытые вакансии.</p>
       </div>
+      <div class="compare-panel reveal"><div><div class="eyebrow"><span class="eyebrow-line"></span> MAKE AN INFORMED CHOICE</div><h3>Сравни города, <span class="gradient-text">а не слухи.</span></h3><p>Выбери два города и сравни доступные в каталоге университеты и предприятия. Это не рейтинг качества жизни или гарантия трудоустройства.</p></div><div class="compare-controls"><label class="field-group"><span>ГОРОД 1</span><select id="compareCityA"><option value="Кокшетау">Кокшетау</option><option value="Актобе">Актобе</option><option value="Конаев">Конаев</option><option value="Атырау">Атырау</option><option value="Усть-Каменогорск">Усть-Каменогорск</option><option value="Семей">Семей</option><option value="Талдыкорган">Талдыкорган</option><option value="Уральск">Уральск</option><option value="Тараз">Тараз</option><option value="Караганда">Караганда</option><option value="Костанай">Костанай</option><option value="Кызылорда">Кызылорда</option><option value="Актау">Актау</option><option value="Павлодар">Павлодар</option><option value="Петропавловск">Петропавловск</option><option value="Туркестан">Туркестан</option><option value="Жезказган">Жезказган</option></select></label><label class="field-group"><span>ГОРОД 2</span><select id="compareCityB"><option value="Кокшетау">Кокшетау</option><option value="Актобе">Актобе</option><option value="Конаев">Конаев</option><option value="Атырау">Атырау</option><option value="Усть-Каменогорск">Усть-Каменогорск</option><option value="Семей">Семей</option><option value="Талдыкорган">Талдыкорган</option><option value="Уральск">Уральск</option><option value="Тараз">Тараз</option><option value="Караганда">Караганда</option><option value="Костанай">Костанай</option><option value="Кызылорда">Кызылорда</option><option value="Актау">Актау</option><option value="Павлодар">Павлодар</option><option value="Петропавловск">Петропавловск</option><option value="Туркестан">Туркестан</option><option value="Жезказган">Жезказган</option></select></label><button class="button button-primary" id="compareBtn">Сравнить <span>↗</span></button></div><div class="compare-results" id="compareResults"><span>Выбери два города и нажми «Сравнить».</span></div></div>
+    </section>
+
+    <section class="section-shell quests-section" id="quests">
+      <div class="section-heading reveal"><div><div class="eyebrow"><span class="eyebrow-line"></span> ACTION OVER SCROLLING</div><h2>Не просто смотри.<br /><span class="gradient-text">Пробуй.</span></h2></div><p>Короткие задания помогают проверить интерес на практике и получить первый опыт.</p></div>
+      <div class="quest-grid">
+        <article class="quest-card quest-purple reveal"><div class="quest-number">QUEST / 01</div><div class="quest-symbol">⌘</div><h3>Digital<br />Explorer</h3><p>Разбери цифровую проблему своего города и предложи идею решения.</p><div class="quest-meta"><span>30–45 MIN</span><span>+ 30 XP</span></div><button class="quest-button" data-quest="digital">Начать квест <span>↗</span></button></article>
+        <article class="quest-card quest-lime reveal delay-1"><div class="quest-number">QUEST / 02</div><div class="quest-symbol">↗</div><h3>Local<br />Entrepreneur</h3><p>Найди локальную потребность и придумай небольшой полезный сервис.</p><div class="quest-meta"><span>20–40 MIN</span><span>+ 25 XP</span></div><button class="quest-button" data-quest="business">Начать квест <span>↗</span></button></article>
+        <article class="quest-card quest-pink reveal delay-2"><div class="quest-number">QUEST / 03</div><div class="quest-symbol">⌁</div><h3>Future<br />Engineer</h3><p>Набросай прототип, который сделает повседневную жизнь удобнее.</p><div class="quest-meta"><span>40–60 MIN</span><span>+ 35 XP</span></div><button class="quest-button" data-quest="engineering">Начать квест <span>↗</span></button></article>
+      </div>
+    </section>
+
+    <section class="section-shell simulator-section" id="simulator">
+      <div class="simulator-card reveal"><div class="simulator-copy"><div class="eyebrow"><span class="eyebrow-line"></span> FUTURE CITY SIMULATOR</div><h2>А что, если<br /><span class="gradient-text">начать здесь?</span></h2><p>Выбери направление — получи примерный маршрут из навыков и первых шагов. Это ориентир для исследования, а не гарантия трудоустройства.</p><label class="field-group simulator-select"><span>ТВОЁ НАПРАВЛЕНИЕ</span><select id="careerSelect"><option value="IT">IT & Digital</option><option value="business">Business & Entrepreneurship</option><option value="engineering">Engineering</option><option value="design">Design & Media</option><option value="science">Science & Research</option></select></label><button class="button button-primary" id="simulateBtn">Построить мой маршрут <span>↗</span></button></div><div class="route-panel" id="routePanel"><div class="route-panel-top"><span>YOUR NEXT STEPS</span><span class="route-badge">PERSONAL ROUTE</span></div><div id="routeSteps" class="route-steps"><div class="route-step"><span>01</span><div><b>Выбери интерес</b><small>Начальная точка</small></div></div><div class="route-step"><span>02</span><div><b>Проверь навык на практике</b><small>Мини-проект или квест</small></div></div><div class="route-step"><span>03</span><div><b>Найди наставника</b><small>Обратная связь и следующий шаг</small></div></div></div><div class="route-footer"><span>ROUTE STATUS</span><strong>READY TO EXPLORE ↗</strong></div></div></div>
+    </section>
+
+    <section class="section-shell passport-section" id="passport">
+      <div class="section-heading reveal"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR PROGRESS</div><h2>Твой Skill <span class="gradient-text">Passport.</span></h2></div><p>Отмечай освоенные навыки и собирай историю своего развития прямо в браузере.</p></div>
+      <div class="passport-layout reveal"><div class="passport-score"><div class="score-ring" id="scoreRing"><div><strong id="skillCount">0</strong><small>SKILLS</small></div></div><span class="score-caption">YOUR GROWTH<br />IN PROGRESS</span></div><div class="passport-content"><div class="passport-top"><div><span class="passport-label">SKILL COLLECTION</span><h3>Что ты уже умеешь?</h3></div><span class="local-save">● LOCAL SAVE</span></div><div class="skill-list" id="skillList"></div><form class="add-skill-form" id="addSkillForm"><input id="skillInput" type="text" maxlength="40" placeholder="Добавить свой навык..." aria-label="Новый навык" /><button type="submit" aria-label="Добавить навык">＋</button></form><p class="local-note">Навыки хранятся локально в твоём браузере и не отправляются на сервер.</p></div></div>
+    </section>
+
+    <section class="section-shell reverse-section" id="reverse">
+      <div class="reverse-card reveal"><div class="reverse-art"><div class="reverse-orbit"></div><div class="reverse-core">R<span>X</span></div><div class="reverse-node node-a">IDEA</div><div class="reverse-node node-b">TALENT</div><div class="reverse-node node-c">ACTION</div></div><div class="reverse-copy"><div class="eyebrow"><span class="eyebrow-line"></span> REVERSE OPPORTUNITY</div><h2>Пусть возможности<br /><span class="gradient-text">найдут тебя.</span></h2><p>Организации могут публиковать реальные задачи, а молодые участники — откликаться и предлагать помощь. В этой демо-версии форма только показывает сценарий: заявки сохраняются на устройстве.</p><button class="button button-primary" id="openRequestBtn">Оставить демо-заявку <span>↗</span></button></div></div>
     </section>
   </main>
 
-  <footer class="footer container">
-    <strong>REGION <span>X</span></strong>
-    <span>Local Potential Network · Kazakhstan</span>
-    <a href="#home">Наверх ↑</a>
-  </footer>
+  <footer class="footer section-shell"><a class="brand" href="#home"><span class="brand-mark">R<span>X</span></span><span class="brand-name">REGION<span> X</span><small>LOCAL POTENTIAL NETWORK</small></span></a><p>Большие перемены начинаются<br />с возможностей рядом.</p><div class="footer-right"><span>REGION X · 2026</span><a href="#home">BACK TO TOP ↑</a></div></footer>
 
-  <div id="toast" class="toast"></div>
-
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <dialog id="requestDialog" class="request-dialog"><form id="requestForm" method="dialog"><div class="dialog-top"><span>REVERSE OPPORTUNITY / DEMO</span><button type="button" id="closeDialog" aria-label="Закрыть">×</button></div><h3>Сделай первый<br /><span class="gradient-text">шаг.</span></h3><p>Демо-заявка останется только в этом браузере. Не указывай здесь личные контакты или чувствительные данные.</p><label class="field-group"><span>КАК ТЕБЯ НАЗЫВАТЬ? (МОЖНО ПСЕВДОНИМ)</span><input id="contactName" type="text" maxlength="30" placeholder="Например, Alex" required /></label><label class="field-group"><span>ЧЕМ ХОЧЕШЬ ЗАНЯТЬСЯ?</span><select id="requestType"><option>Хочу попробовать локальный проект</option><option>Ищу ментора или обратную связь</option><option>Хочу предложить свою идею</option></select></label><label class="field-group"><span>СООБЩЕНИЕ</span><textarea id="requestMessage" maxlength="240" rows="3" placeholder="Коротко опиши свою идею..."></textarea></label><button class="button button-primary dialog-submit" type="submit">Сохранить демо-заявку <span>↗</span></button></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="app.js"></script>
 </body>
 </html>
