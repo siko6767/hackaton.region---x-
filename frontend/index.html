@@ -3,93 +3,182 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#061d38">
-  <title>REGION X — возможности рядом</title>
+  <meta name="theme-color" content="#071d35">
+  <meta name="description" content="REGION X — исследуй возможности регионов Казахстана и построй свой путь.">
+  <title>REGION X — Your Future Starts Here</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
+
 <body>
-  <header id="header" class="header">
+
+  <!-- HEADER -->
+  <header class="header" id="header">
     <nav class="nav container">
-      <a class="logo" href="#">REGION <span>X</span></a>
-      <div class="nav-links">
+      <a href="#home" class="logo">REGION <span>X</span></a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
         <a href="#map-section">Карта</a>
         <a href="#mentor">AI Mentor</a>
-        <a href="#opportunities">Возможности</a>
+        <a href="#opportunities">Направления</a>
         <a href="#passport">Мой прогресс</a>
       </div>
-      <a class="nav-button" href="#mentor">Начать</a>
+
+      <a href="#mentor" class="nav-button">Начать ↗</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero container">
+
+    <!-- HERO -->
+    <section class="hero container" id="home">
       <div class="hero-content">
         <div class="eyebrow">YOUR REGION. YOUR FUTURE.</div>
-        <h1>Твоё будущее<br>может начаться <span>здесь.</span></h1>
-        <p>Исследуй города Казахстана, узнавай о направлениях развития и составь собственный план действий с AI Mentor.</p>
+
+        <h1>
+          Твоё будущее<br>
+          может начаться <span>здесь.</span>
+        </h1>
+
+        <p>
+          Исследуй города Казахстана, открывай новые направления
+          и создавай собственный план развития вместе с AI Mentor.
+        </p>
+
         <div class="hero-buttons">
-          <a class="button primary" href="#map-section">Исследовать карту ↗</a>
-          <a class="button secondary" href="#mentor">Создать маршрут</a>
+          <a href="#map-section" class="button primary">
+            Исследовать карту ↗
+          </a>
+
+          <a href="#mentor" class="button secondary">
+            Создать маршрут
+          </a>
         </div>
-        <div class="hero-note">REGION X · возможности начинаются с первого шага</div>
+
+        <div class="hero-note">
+          REGION X · Возможности начинаются с первого шага
+        </div>
       </div>
+
       <div class="hero-visual" aria-hidden="true">
         <div class="orbit orbit-one"></div>
         <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+
         <div class="orbit-center">X</div>
-        <div class="floating-card glass card-one">✦ Local opportunities</div>
-        <div class="floating-card glass card-two">↗ Your next step</div>
+
+        <div class="floating-card card-one">
+          ✦ Local opportunities
+        </div>
+
+        <div class="floating-card card-two">
+          ↗ Your next step
+        </div>
       </div>
     </section>
 
-    <section id="map-section" class="section container">
+    <!-- MAP -->
+    <section class="section container" id="map-section">
       <div class="section-heading">
         <div class="eyebrow">EXPLORE KAZAKHSTAN</div>
         <h2>Найди свой регион</h2>
-        <p>Выбери город на карте или найди его через поиск.</p>
+        <p>
+          Исследуй города Казахстана, выбирай регион
+          и узнавай больше о возможностях рядом.
+        </p>
       </div>
+
       <div class="map-container glass">
+
         <div class="map-controls">
-          <select id="regionFilter" aria-label="Фильтр по области">
+          <select id="regionFilter" aria-label="Выбрать область">
             <option value="all">Все области</option>
           </select>
-          <input id="citySearch" type="search" placeholder="Поиск города..." aria-label="Поиск города">
-          <button id="showAll" class="button secondary" type="button">Показать все</button>
+
+          <input
+            id="citySearch"
+            type="search"
+            placeholder="Найти город..."
+            aria-label="Поиск города"
+          >
+
+          <button id="showAll" class="button secondary" type="button">
+            Показать все
+          </button>
         </div>
+
         <div class="map-layout">
-          <div id="map" role="application" aria-label="Карта городов Казахстана"></div>
+          <div class="map-wrapper">
+            <div id="map" aria-label="Карта Казахстана"></div>
+            <div id="mapFallback" class="map-fallback hidden">
+              Не удалось загрузить карту. Проверь подключение к интернету.
+            </div>
+          </div>
+
           <aside class="map-sidebar">
             <div class="eyebrow">SELECTED LOCATION</div>
+
             <h3 id="selectedCity">Казахстан</h3>
-            <p id="selectedDescription">Выбери город на карте или в списке.</p>
+
+            <p id="selectedDescription">
+              Выбери город на карте или в списке.
+            </p>
+
             <div class="city-list" id="cityList"></div>
           </aside>
         </div>
+
         <div class="map-stats">
-          <div><strong id="cityCount">0</strong><span>городов</span></div>
-          <div><strong>17</strong><span>регионов и городов респ. значения</span></div>
-          <div><strong>∞</strong><span>возможностей для роста</span></div>
+          <div>
+            <strong id="cityCount">0</strong>
+            <span>городов на карте</span>
+          </div>
+
+          <div>
+            <strong>17</strong>
+            <span>регионов и городов респ. значения</span>
+          </div>
+
+          <div>
+            <strong>∞</strong>
+            <span>возможностей для развития</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="mentor" class="section container">
+    <!-- AI MENTOR -->
+    <section class="section container" id="mentor">
       <div class="section-heading">
         <div class="eyebrow">AI CAREER MENTOR</div>
         <h2>Построй свой маршрут</h2>
-        <p>Расскажи о своих интересах — AI поможет определить следующие шаги.</p>
+        <p>
+          Расскажи о своих интересах и получи персональный
+          план развития.
+        </p>
       </div>
+
       <div class="mentor-layout">
-        <form class="mentor-form glass" onsubmit="return false">
+
+        <form class="mentor-form glass" id="routeForm">
           <div class="status">● AI MENTOR ONLINE</div>
+
           <label for="mentorCity">Твой город</label>
-          <select id="mentorCity"></select>
+          <select id="mentorCity" required></select>
+
           <label for="mentorInterest">Что тебе интересно?</label>
-          <select id="mentorInterest">
+          <select id="mentorInterest" required>
             <option value="IT и технологии">IT и технологии</option>
             <option value="Бизнес и предпринимательство">Бизнес и предпринимательство</option>
             <option value="Медицина и биология">Медицина и биология</option>
@@ -99,91 +188,281 @@
             <option value="Экология">Экология</option>
             <option value="Пока не знаю">Пока не знаю</option>
           </select>
-          <label for="mentorAbout">Расскажи немного о своих целях</label>
-          <textarea id="mentorAbout" rows="5" placeholder="Например: люблю математику и хочу попробовать себя в программировании..."></textarea>
-          <small>Не указывай адрес, номер телефона или другие личные данные.</small>
-          <button id="buildRoute" class="button primary full" type="button">Создать мой маршрут ↗</button>
+
+          <label for="mentorAbout">
+            Расскажи о своих целях
+          </label>
+
+          <textarea
+            id="mentorAbout"
+            rows="5"
+            maxlength="1000"
+            placeholder="Например: люблю математику и хочу попробовать себя в программировании..."
+          ></textarea>
+
+          <small>
+            Не указывай личные данные: адрес, телефон или пароли.
+          </small>
+
+          <button id="buildRoute" class="button primary full" type="submit">
+            Создать мой маршрут ↗
+          </button>
         </form>
-        <div id="mentorResult" class="mentor-result glass">
+
+        <div id="mentorResult" class="mentor-result glass" aria-live="polite">
           <div class="eyebrow">YOUR PERSONAL ROUTE</div>
+
           <h3>Твой путь начинается здесь</h3>
-          <p>Заполни форму, чтобы получить идеи направлений, навыки и план на неделю.</p>
+
+          <p>
+            Заполни форму, чтобы получить идеи направлений,
+            навыки и план на неделю.
+          </p>
+
           <div class="result-decoration">✦</div>
         </div>
+
       </div>
     </section>
 
-    <section class="section container">
+    <!-- CHAT -->
+    <section class="section container" id="chat-section">
       <div class="section-heading">
         <div class="eyebrow">ASK REGION X</div>
         <h2>Задай вопрос AI Mentor</h2>
-        <p>Обсуди обучение, навыки, проекты и развитие в своём городе.</p>
+        <p>
+          Обсуди обучение, навыки, проекты и развитие
+          в своём городе.
+        </p>
       </div>
+
       <div class="chat glass">
+
         <div class="chat-header">
           <div class="avatar">X</div>
-          <div><strong>REGION X Mentor</strong><small>AI assistant · образовательная поддержка</small></div>
-          <button id="clearChat" class="clear-chat" type="button">Очистить</button>
+
+          <div class="chat-identity">
+            <strong>REGION X Mentor</strong>
+            <small>AI assistant · образовательная поддержка</small>
+          </div>
+
+          <button id="clearChat" class="clear-chat" type="button">
+            Очистить
+          </button>
         </div>
-        <div id="chatMessages" class="chat-messages">
-          <div class="message assistant"><div class="bubble">Привет! Я REGION X Mentor. Чем могу помочь?</div></div>
+
+        <div
+          id="chatMessages"
+          class="chat-messages"
+          aria-live="polite"
+          aria-label="Сообщения чата"
+        >
+          <div class="message assistant">
+            <div class="bubble">
+              Привет! Я REGION X Mentor.
+              Чем могу помочь?
+            </div>
+          </div>
         </div>
+
         <div class="suggestions">
-          <button class="suggestion" type="button">Какие навыки развивать для IT?</button>
-          <button class="suggestion" type="button">Как найти идею для проекта?</button>
-          <button class="suggestion" type="button">С чего начать карьерный путь?</button>
+          <button class="suggestion" type="button">
+            Какие навыки развивать для IT?
+          </button>
+
+          <button class="suggestion" type="button">
+            Как найти идею для проекта?
+          </button>
+
+          <button class="suggestion" type="button">
+            С чего начать карьерный путь?
+          </button>
         </div>
+
         <form id="chatForm" class="chat-input">
-          <input id="chatInput" type="text" placeholder="Напиши свой вопрос..." autocomplete="off" aria-label="Сообщение">
-          <button type="submit" aria-label="Отправить">➤</button>
+          <input
+            id="chatInput"
+            type="text"
+            maxlength="1000"
+            placeholder="Напиши свой вопрос..."
+            autocomplete="off"
+            aria-label="Твоё сообщение"
+            required
+          >
+
+          <button id="sendMessage" type="submit" aria-label="Отправить">
+            ➤
+          </button>
         </form>
-        <small class="chat-disclaimer">AI может ошибаться. Проверяй важную информацию у официальных источников.</small>
+
+        <small class="chat-disclaimer">
+          AI может ошибаться. Проверяй важную информацию
+          у официальных источников.
+        </small>
+
       </div>
     </section>
 
-    <section id="opportunities" class="section container">
+    <!-- OPPORTUNITIES -->
+    <section class="section container" id="opportunities">
       <div class="section-heading">
         <div class="eyebrow">DISCOVER YOUR INTEREST</div>
         <h2>Выбери направление</h2>
-        <p>Нажми на карточку, чтобы использовать направление в своём маршруте.</p>
+        <p>
+          Выбери интересующее направление — оно автоматически
+          появится в форме AI Mentor.
+        </p>
       </div>
+
       <div class="opportunity-grid">
-        <article class="op-card glass"><div class="op-icon">⌘</div><span>TECH</span><h3>IT и технологии</h3><p>Программирование, искусственный интеллект и цифровые продукты.</p><button type="button" data-interest="IT и технологии">Выбрать направление ↗</button></article>
-        <article class="op-card glass"><div class="op-icon">◇</div><span>BUSINESS</span><h3>Бизнес</h3><p>Предпринимательство, финансы, маркетинг и управление.</p><button type="button" data-interest="Бизнес и предпринимательство">Выбрать направление ↗</button></article>
-        <article class="op-card glass"><div class="op-icon">＋</div><span>SCIENCE</span><h3>Наука и медицина</h3><p>Исследования, биология, медицина и научные проекты.</p><button type="button" data-interest="Медицина и биология">Выбрать направление ↗</button></article>
-        <article class="op-card glass"><div class="op-icon">⚙</div><span>ENGINEERING</span><h3>Инженерия</h3><p>Робототехника, электроника и инженерные решения.</p><button type="button" data-interest="Инженерия">Выбрать направление ↗</button></article>
-        <article class="op-card glass"><div class="op-icon">✎</div><span>CREATIVE</span><h3>Дизайн и искусство</h3><p>Визуальные коммуникации, творчество и цифровой дизайн.</p><button type="button" data-interest="Искусство и дизайн">Выбрать направление ↗</button></article>
-        <article class="op-card glass"><div class="op-icon">♧</div><span>IMPACT</span><h3>Экология</h3><p>Устойчивое развитие, природные ресурсы и экопроекты.</p><button type="button" data-interest="Экология">Выбрать направление ↗</button></article>
+
+        <article class="op-card glass">
+          <div class="op-icon">⌘</div>
+          <span>TECH</span>
+          <h3>IT и технологии</h3>
+          <p>
+            Программирование, искусственный интеллект
+            и цифровые продукты.
+          </p>
+          <button type="button" data-interest="IT и технологии">
+            Выбрать направление ↗
+          </button>
+        </article>
+
+        <article class="op-card glass">
+          <div class="op-icon">◇</div>
+          <span>BUSINESS</span>
+          <h3>Бизнес</h3>
+          <p>
+            Предпринимательство, финансы, маркетинг
+            и управление.
+          </p>
+          <button type="button" data-interest="Бизнес и предпринимательство">
+            Выбрать направление ↗
+          </button>
+        </article>
+
+        <article class="op-card glass">
+          <div class="op-icon">＋</div>
+          <span>SCIENCE</span>
+          <h3>Наука и медицина</h3>
+          <p>
+            Исследования, биология, медицина
+            и научные проекты.
+          </p>
+          <button type="button" data-interest="Медицина и биология">
+            Выбрать направление ↗
+          </button>
+        </article>
+
+        <article class="op-card glass">
+          <div class="op-icon">⚙</div>
+          <span>ENGINEERING</span>
+          <h3>Инженерия</h3>
+          <p>
+            Робототехника, электроника
+            и инженерные решения.
+          </p>
+          <button type="button" data-interest="Инженерия">
+            Выбрать направление ↗
+          </button>
+        </article>
+
+        <article class="op-card glass">
+          <div class="op-icon">✎</div>
+          <span>CREATIVE</span>
+          <h3>Дизайн и искусство</h3>
+          <p>
+            Визуальные коммуникации, творчество
+            и цифровой дизайн.
+          </p>
+          <button type="button" data-interest="Искусство и дизайн">
+            Выбрать направление ↗
+          </button>
+        </article>
+
+        <article class="op-card glass">
+          <div class="op-icon">♧</div>
+          <span>IMPACT</span>
+          <h3>Экология</h3>
+          <p>
+            Устойчивое развитие, природные ресурсы
+            и экологические проекты.
+          </p>
+          <button type="button" data-interest="Экология">
+            Выбрать направление ↗
+          </button>
+        </article>
+
       </div>
     </section>
 
-    <section id="passport" class="section container">
+    <!-- SKILL PASSPORT -->
+    <section class="section container" id="passport">
       <div class="passport glass">
-        <div>
+
+        <div class="passport-intro">
           <div class="eyebrow">SKILL PASSPORT</div>
-          <h2>Маленькие шаги — <span>большой прогресс.</span></h2>
-          <p>Добавляй навыки и отмечай то, что уже освоил.</p>
+
+          <h2>
+            Маленькие шаги —<br>
+            <span>большой прогресс.</span>
+          </h2>
+
+          <p>
+            Добавляй навыки и отмечай выполненные шаги.
+            Твой прогресс будет сохранён в браузере.
+          </p>
         </div>
+
         <div class="progress-area">
-          <div id="progressCircle" class="progress-circle"><strong id="progressNumber">0%</strong></div>
-          <div><strong id="progressTitle">Твой путь начинается</strong><small id="progressCaption">0 из 0 шагов выполнено</small></div>
+          <div class="progress-circle" id="progressCircle">
+            <strong id="progressNumber">0%</strong>
+          </div>
+
+          <div>
+            <strong id="progressTitle">
+              Твой путь начинается
+            </strong>
+
+            <small id="progressCaption">
+              0 из 0 шагов выполнено
+            </small>
+          </div>
         </div>
+
         <div class="skill-add">
-          <input id="skillInput" type="text" placeholder="Например: изучить основы Python">
-          <button id="addSkill" class="button primary" type="button">Добавить +</button>
+          <input
+            id="skillInput"
+            type="text"
+            maxlength="120"
+            placeholder="Например: изучить основы Python"
+            aria-label="Новый навык"
+          >
+
+          <button id="addSkill" class="button primary" type="button">
+            Добавить +
+          </button>
         </div>
+
         <ul id="skillList" class="skill-list"></ul>
+
       </div>
     </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer class="footer container">
     <strong>REGION <span>X</span></strong>
     <span>Explore opportunities. Build your future.</span>
   </footer>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <!-- LIBRARIES -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="./app.js"></script>
+
 </body>
 </html>
