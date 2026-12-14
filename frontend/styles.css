@@ -1607,3 +1607,58 @@ textarea:focus-visible {
 }
 
 }
+
+/* Improved text readability */
+
+.hero-content > p {
+  font-size: 18px;
+  line-height: 1.9;
+  max-width: 620px;
+}
+
+.hero-note {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.section-heading p {
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 760px;
+}
+
+.map-sidebar p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.map-stats span {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.op-card p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.passport-intro p {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.chat-disclaimer {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 680px) {
+  .hero-content > p {
+    font-size: 15px;
+  }
+
+  .section-heading p {
+    font-size: 14px;
+  }
+}
+
