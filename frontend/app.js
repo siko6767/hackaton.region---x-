@@ -219,9 +219,9 @@ function initializeCitySelectors() {
 
 function selectCity(city) {
   $("selectedCity").textContent = city.name;
-
-  $("selectedDescription").textContent =
-    `${city.name} — ${city.region}. Исследуй возможности своего региона.`;
+   
+$("selectedDescription").textContent =
+  `${city.name} — ${city.region}. Узнай больше о возможностях для образования, профессионального роста и реализации собственных идей в этом регионе Казахстана.`;
 
   $("mentorCity").value = city.name;
 
