@@ -1,5 +1,3 @@
-# REGION X Backend
-
 
 # REGION X — YouthEra Hackathon 2026
 
