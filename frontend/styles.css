@@ -1361,5 +1361,249 @@ textarea:focus-visible {
   .section.reveal.visible {
     opacity: 1;
     transform: none;
+  }\
+/* =====================================
+   TEXT IMPROVEMENTS — REGION X
+   Only typography, no functionality changes
+===================================== */
+
+/* Navigation */
+.nav-links {
+  font-size: 14px;
+  gap: 30px;
+}
+
+.nav-button {
+  font-size: 14px;
+}
+
+/* Hero description */
+.hero-content > p {
+  font-size: 17px;
+  line-height: 1.95;
+  max-width: 570px;
+}
+
+/* Text under hero buttons */
+.hero-note {
+  font-size: 13px;
+  line-height: 1.8;
+  letter-spacing: .4px;
+  max-width: 480px;
+}
+
+/* Floating cards */
+.floating-card {
+  font-size: 13px;
+  padding: 15px 19px;
+}
+
+/* Section descriptions */
+.section-heading p {
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 720px;
+}
+
+/* Map controls */
+.map-controls select,
+.map-controls input {
+  font-size: 15px;
+}
+
+.map-controls button {
+  font-size: 13px;
+}
+
+/* Selected location */
+.map-sidebar > .eyebrow {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+}
+
+.map-sidebar h3 {
+  font-size: 25px;
+}
+
+.map-sidebar p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* City names */
+.city-item {
+  font-size: 14px;
+  padding: 13px 14px;
+}
+
+.city-item small {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Statistics */
+.map-stats strong {
+  font-size: 28px;
+}
+
+.map-stats span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 5px;
+}
+
+/* Keep text readable on smaller screens */
+@media (max-width: 680px) {
+  .hero-content > p {
+    font-size: 15px;
   }
+
+  .hero-note {
+    font-size: 12px;
+  }
+
+  .section-heading p {
+    font-size: 14px;
+  }
+
+  .map-sidebar h3 {
+    font-size: 23px;
+  }
+
+  .city-item {
+    font-size: 13px;
+  }
+
+  .city-item small {
+    font-size: 10px;
+  }
+
+  .map-stats span {
+    font-size: 11px;
+  }
+}
+
+/* =====================================
+   TEXT IMPROVEMENTS — REGION X
+   Only typography, no functionality changes
+===================================== */
+
+/* Navigation */
+.nav-links {
+  font-size: 14px;
+  gap: 30px;
+}
+
+.nav-button {
+  font-size: 14px;
+}
+
+/* Hero description */
+.hero-content > p {
+  font-size: 17px;
+  line-height: 1.95;
+  max-width: 570px;
+}
+
+/* Text under hero buttons */
+.hero-note {
+  font-size: 13px;
+  line-height: 1.8;
+  letter-spacing: .4px;
+  max-width: 480px;
+}
+
+/* Floating cards */
+.floating-card {
+  font-size: 13px;
+  padding: 15px 19px;
+}
+
+/* Section descriptions */
+.section-heading p {
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 720px;
+}
+
+/* Map controls */
+.map-controls select,
+.map-controls input {
+  font-size: 15px;
+}
+
+.map-controls button {
+  font-size: 13px;
+}
+
+/* Selected location */
+.map-sidebar > .eyebrow {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+}
+
+.map-sidebar h3 {
+  font-size: 25px;
+}
+
+.map-sidebar p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* City names */
+.city-item {
+  font-size: 14px;
+  padding: 13px 14px;
+}
+
+.city-item small {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Statistics */
+.map-stats strong {
+  font-size: 28px;
+}
+
+.map-stats span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 5px;
+}
+
+/* Keep text readable on smaller screens */
+@media (max-width: 680px) {
+  .hero-content > p {
+    font-size: 15px;
+  }
+
+  .hero-note {
+    font-size: 12px;
+  }
+
+  .section-heading p {
+    font-size: 14px;
+  }
+
+  .map-sidebar h3 {
+    font-size: 23px;
+  }
+
+  .city-item {
+    font-size: 13px;
+  }
+
+  .city-item small {
+    font-size: 10px;
+  }
+
+  .map-stats span {
+    font-size: 11px;
+  }
+}
+
 }
